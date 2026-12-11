@@ -264,7 +264,7 @@
         <p class="doc-tagline">성실한 협업 · 꼼꼼한 확인 · 한 자리에서 오래</p>
         <div class="doc-meta">
           <span>1987.07.03 (만 39세)</span>
-          <span>📞 <a href="tel:01024450608" style="color:inherit;text-decoration:none">010-2445-0608</a></span>
+          <span><button type="button" id="phoneBtn" style="border:none;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;border-bottom:1px solid var(--border)">📞 010-2445-0608</button></span>
           <span>✉️ znqm@naver.com</span>
           <span>📍 부산 기장군 기장읍 한신아파트</span>
         </div>
@@ -279,7 +279,7 @@
       </tr>
       <tr>
         <td class="date-col">2017.02</td>
-        <td><b>국가평생교육진흥원</b> 학점은행제 아동학 <span class="sub">졸업 · 문학사</span></td>
+        <td><b>학점은행제</b> 아동학 <span class="sub">졸업 · 문학사</span></td>
       </tr>
     </table>
 
@@ -480,7 +480,32 @@
   </div>
 </div>
 
+<!-- Phone Confirm Modal -->
+<div class="modal-bg" id="phoneModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>전화 연결</h3>
+      <button class="modal-close" id="pClose" type="button">닫기</button>
+    </div>
+    <p style="margin:4px 0 16px;font-size:14px;color:var(--ink-2)">
+      <b style="color:var(--ink)">010-2445-0608</b> 번호로 전화를 거시겠습니까?
+    </p>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button type="button" id="pNo" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--ink-2);font-size:13px;font-weight:600;cursor:pointer">아니오</button>
+      <a href="tel:01024450608" id="pYes" style="padding:8px 16px;border-radius:8px;background:var(--samsung);color:#fff;font-size:13px;font-weight:700;text-decoration:none">네, 전화 걸기</a>
+    </div>
+  </div>
+</div>
+
 <script>
+// Phone Confirm Modal
+const phoneModal = document.getElementById('phoneModal');
+document.getElementById('phoneBtn').addEventListener('click', () => phoneModal.classList.add('open'));
+document.getElementById('pClose').addEventListener('click', () => phoneModal.classList.remove('open'));
+document.getElementById('pNo').addEventListener('click', () => phoneModal.classList.remove('open'));
+document.getElementById('pYes').addEventListener('click', () => phoneModal.classList.remove('open'));
+phoneModal.addEventListener('click', (e) => { if (e.target === phoneModal) phoneModal.classList.remove('open'); });
+
 // Tabs
 const tabs = document.querySelectorAll('.nav-tab');
 const panels = {
