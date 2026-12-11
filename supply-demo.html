@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="only light" />
+<title>기관 비품·소모품 재고 체크 · 데모</title>
+<style>
+  :root {
+    color-scheme: light only;
+    --bg: #ffffff;
+    --surface: #f7f8fa;
+    --border: #e5e7eb;
+    --ink: #111827;
+    --ink-2: #374151;
+    --muted: #6b7280;
+    --blue: #1428a0;
+    --blue-soft: #eef2ff;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --green: #15803d;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.5; word-break: keep-all;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 680px; margin: 0 auto; padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .back {
+    font-size: 13px; font-weight: 700; color: var(--blue); text-decoration: none;
+  }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    background: var(--blue-soft); color: var(--blue);
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .sub { margin: 4px 0 16px; font-size: 13px; color: var(--muted); }
+
+  /* Mode Switch (어린이집 / 요양센터 / 일반사무) */
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab {
+    border: 1px solid var(--border); background: #fff; color: var(--ink-2);
+    border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    font-family: inherit;
+  }
+  .tab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  .summary {
+    display: flex; gap: 10px; margin-bottom: 16px; font-size: 12.5px;
+    padding: 10px 12px; background: var(--surface); border-radius: 10px;
+    align-items: center; justify-content: space-between; flex-wrap: wrap;
+  }
+  .summary b { color: var(--ink); }
+  .warn-pill {
+    color: var(--red); font-weight: 700;
+  }
+
+  .list { border-top: 1px solid var(--border); }
+  .item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 2px; border-bottom: 1px solid var(--border);
+  }
+  .item-info { min-width: 0; }
+  .item-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .item-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .low-tag {
+    font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+    background: var(--red-soft); color: var(--red);
+  }
+  .ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .btn-qty {
+    width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+    background: #fff; font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer;
+  }
+  .qty { min-width: 34px; text-align: center; font-size: 14px; font-weight: 800; }
+  .qty.low { color: var(--red); }
+
+  .add-row {
+    margin-top: 16px; display: flex; gap: 8px;
+  }
+  .add-row input {
+    flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 13px; font-family: inherit;
+  }
+  .add-row button {
+    padding: 9px 14px; border: none; border-radius: 8px; background: var(--blue);
+    color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap;
+  }
+  .note {
+    margin-top: 18px; padding: 12px; background: var(--surface); border-radius: 10px;
+    font-size: 12px; color: var(--muted); line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back" href="index.html">← 이력서·포트폴리오</a>
+    <span class="badge">실무 데모</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>기관 비품·소모품 재고 체크</h1>
+  <p class="sub">개인정보 없이 바로 쓰는 현장용 소모품 관리 데모 (수량을 직접 눌러 보세요)</p>
+
+  <div class="tabs" id="presetTabs">
+    <button class="tab active" type="button" data-mode="daycare">🧸 어린이집</button>
+    <button class="tab" type="button" data-mode="care">🏥 요양센터</button>
+    <button class="tab" type="button" data-mode="office">🏢 일반 사무</button>
+  </div>
+
+  <div class="summary">
+    <span>전체 <b id="totalCount">0</b>종</span>
+    <span class="warn-pill" id="lowSummary">발주 필요 0건</span>
+  </div>
+
+  <div class="list" id="itemList"></div>
+
+  <form class="add-row" id="addForm">
+    <input type="text" id="newItem" placeholder="새 비품 이름 (예: 핸드타올)" required />
+    <button type="submit">+ 추가</button>
+  </form>
+
+  <div class="note">
+    💡 <b>기획 의도</b>: 기존 공단·보육 전산망에는 소모품 재고 관리 기능이 없어, 직원들이 메신저나 포스트잇으로 전달하다 누락되는 문제를 줄이기 위해 만든 간단한 현장 보조 웹앱입니다.
+  </div>
+</main>
+
+<script>
+const PRESETS = {
+  daycare: [
+    { name: '물티슈 (100매)', unit: '팩', qty: 4, min: 5 },
+    { name: '일회용 위생장갑', unit: '박스', qty: 2, min: 3 },
+    { name: '손소독제 (500ml)', unit: '개', qty: 6, min: 3 },
+    { name: '종이컵 (1,000개입)', unit: '박스', qty: 1, min: 2 },
+    { name: '키친타올', unit: '롤', qty: 8, min: 4 }
+  ],
+  care: [
+    { name: '성인용 물티슈', unit: '팩', qty: 3, min: 6 },
+    { name: '니트릴 위생장갑 (M)', unit: '박스', qty: 2, min: 4 },
+    { name: '방수패드 (대형)', unit: '팩', qty: 5, min: 4 },
+    { name: '알코올 소독 티슈', unit: '통', qty: 2, min: 3 },
+    { name: '일회용 앞치마', unit: '팩', qty: 4, min: 2 }
+  ],
+  office: [
+    { name: 'A4 복사용지 (2,500매)', unit: '박스', qty: 1, min: 2 },
+    { name: '블랙 토너 카트리지', unit: '개', qty: 2, min: 1 },
+    { name: '각티슈 (3입)', unit: '묶음', qty: 4, min: 3 },
+    { name: '믹스커피·티백', unit: '박스', qty: 1, min: 2 },
+    { name: '볼펜·네임펜 세트', unit: '통', qty: 3, min: 2 }
+  ]
+};
+
+let mode = 'daycare';
+let data = JSON.parse(JSON.stringify(PRESETS));
+
+function render() {
+  const list = document.getElementById('itemList');
+  const items = data[mode];
+  let lowCnt = 0;
+  list.innerHTML = '';
+  items.forEach((it, idx) => {
+    const isLow = it.qty <= it.min;
+    if (isLow) lowCnt++;
+    const row = document.createElement('div');
+    row.className = 'item';
+    row.innerHTML = `
+      <div class="item-info">
+        <div class="item-name">${it.name} ${isLow ? '<span class="low-tag">발주 필요</span>' : ''}</div>
+        <div class="item-meta">최소 유지 ${it.min}${it.unit} · 단위: ${it.unit}</div>
+      </div>
+      <div class="ctrl">
+        <button class="btn-qty" type="button" data-act="dec" data-idx="${idx}">-</button>
+        <span class="qty ${isLow ? 'low' : ''}">${it.qty}</span>
+        <button class="btn-qty" type="button" data-act="inc" data-idx="${idx}">+</button>
+      </div>
+    `;
+    list.appendChild(row);
+  });
+  document.getElementById('totalCount').textContent = items.length;
+  document.getElementById('lowSummary').textContent = `발주 필요 ${lowCnt}건`;
+}
+
+document.getElementById('presetTabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  mode = btn.dataset.mode;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === btn));
+  render();
+});
+
+document.getElementById('itemList').addEventListener('click', (e) => {
+  const btn = e.target.closest('.btn-qty');
+  if (!btn) return;
+  const idx = Number(btn.dataset.idx);
+  const it = data[mode][idx];
+  if (btn.dataset.act === 'inc') it.qty++;
+  if (btn.dataset.act === 'dec' && it.qty > 0) it.qty--;
+  render();
+});
+
+document.getElementById('addForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const inp = document.getElementById('newItem');
+  const name = inp.value.trim();
+  if (!name) return;
+  data[mode].unshift({ name, unit: '개', qty: 1, min: 2 });
+  inp.value = '';
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
