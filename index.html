@@ -10,8 +10,8 @@
     color-scheme: light only;
     --bg: #ffffff;
     --surface: #f7f8fa;
-    --border: #dfe3e8;
-    --border-strong: #1f2937;
+    --border: #e5e7eb;
+    --border-soft: #d1d5db;
     --ink: #111827;
     --ink-2: #374151;
     --muted: #6b7280;
@@ -66,14 +66,14 @@
   }
   .panel[hidden] { display: none; }
 
-  /* ===== TAB 1: SAMSUNG-STYLE CLEAN RESUME ===== */
+  /* ===== TAB 1: MODERN SAMSUNG-STYLE CLEAN RESUME ===== */
   .doc-head {
-    display: flex; align-items: flex-start; gap: 16px;
-    padding-bottom: 18px; border-bottom: 2px solid var(--border-strong);
+    display: flex; align-items: center; gap: 18px;
+    padding-bottom: 22px; border-bottom: 1px solid var(--border);
   }
   .photo {
-    width: 78px; height: 100px; flex-shrink: 0;
-    object-fit: cover; border: 1px solid var(--border); background: var(--surface);
+    width: 82px; height: 104px; flex-shrink: 0;
+    object-fit: cover; border-radius: 14px; border: none; background: #fff;
   }
   .doc-title-area { flex: 1; min-width: 0; }
   .doc-kicker {
@@ -83,24 +83,27 @@
   .doc-name {
     margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em;
   }
+  .doc-tagline {
+    margin: 3px 0 0; font-size: 12.5px; font-weight: 600; color: var(--samsung);
+  }
   .doc-meta {
-    margin: 6px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.65;
+    margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.65;
   }
   .doc-meta span { display: inline-block; margin-right: 12px; }
 
   .sec-title {
-    margin: 26px 0 8px; font-size: 14px; font-weight: 800; color: var(--samsung);
+    margin: 28px 0 8px; font-size: 14px; font-weight: 800; color: var(--samsung);
     letter-spacing: -0.01em; display: flex; align-items: center; justify-content: space-between;
   }
   .sec-title small { font-size: 11.5px; font-weight: 500; color: var(--muted); }
 
-  /* Clean Formal Tables */
+  /* Clean Soft Tables */
   table.tbl {
     width: 100%; border-collapse: collapse; font-size: 13px;
-    border-top: 1.5px solid var(--border-strong);
+    border-top: 1.5px solid var(--border-soft);
   }
   table.tbl th, table.tbl td {
-    padding: 9px 10px; border-bottom: 1px solid var(--border);
+    padding: 10px 8px; border-bottom: 1px solid var(--border);
     text-align: left; vertical-align: top;
   }
   table.tbl th {
@@ -108,14 +111,14 @@
     width: 24%; white-space: nowrap; font-size: 12.5px;
   }
   table.tbl td { color: var(--ink); }
-  table.tbl .date-col { width: 28%; color: var(--ink-2); font-size: 12px; white-space: nowrap; }
+  table.tbl .date-col { width: 28%; color: var(--muted); font-size: 12px; white-space: nowrap; }
   table.tbl .sub { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
   table.tbl ul { margin: 4px 0 0; padding-left: 15px; color: var(--ink-2); font-size: 12.5px; line-height: 1.65; }
 
   /* Vertical Timeline for Career */
   .timeline {
     position: relative;
-    border-top: 1.5px solid var(--border-strong);
+    border-top: 1.5px solid var(--border-soft);
     padding: 18px 0 4px 22px;
   }
   .timeline::before {
@@ -149,13 +152,13 @@
   .cert-hint { font-size: 11.5px; color: var(--samsung); font-weight: 600; white-space: nowrap; }
 
   .intro-box {
-    border-top: 1.5px solid var(--border-strong);
+    border-top: 1.5px solid var(--border-soft);
     border-bottom: 1px solid var(--border);
     padding: 14px 4px; font-size: 13.5px; color: var(--ink-2); line-height: 1.8;
   }
 
   .port-cta {
-    margin-top: 24px; padding: 14px 16px;
+    margin-top: 24px; padding: 14px 16px; border-radius: 12px;
     background: var(--surface); border: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     cursor: pointer; width: 100%; font-family: inherit; text-align: left;
@@ -252,10 +255,11 @@
   <!-- ================= TAB 1: SAMSUNG-STYLE CLEAN RESUME ================= -->
   <section class="panel" id="panel-resume">
     <div class="doc-head">
-      <img class="photo" src="profile.jpg" alt="노혜지 증명사진" />
+      <img class="photo" src="profile-white.png" alt="노혜지 증명사진" />
       <div class="doc-title-area">
         <p class="doc-kicker">RESUME</p>
         <h1 class="doc-name">노혜지</h1>
+        <p class="doc-tagline">성실한 협업 · 꼼꼼한 확인 · 한 자리에서 오래</p>
         <div class="doc-meta">
           <span>1987.07.03 (만 39세)</span>
           <span>📞 010-2445-****</span>
