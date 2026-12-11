@@ -1,612 +1,666 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="navy">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>노혜지 — 이력서 · 포트폴리오</title>
+<title>노혜지 | 이력서 · 포트폴리오</title>
 <meta name="description" content="노혜지 이력서 및 포트폴리오 · 13년+ 실무 경력, 보유 자격, 직접 제작한 학습 웹앱">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
 <style>
   :root {
-    --bg: #ffffff;
-    --surface: #f9fafb;
-    --surface-hover: #f3f4f6;
-    --border: #e5e7eb;
-    --border-strong: #d1d5db;
+    --page-bg: #f1f5f9;
+    --sheet-bg: #ffffff;
+    --tint: #f8fafc;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --accent: #0f2744;
+    --accent-2: #1b3b63;
+    --line: #cbd5e1;
+    --line-soft: #e2e8f0;
+    --bar-bg: #0f2744;
+    --bar-border: #c9a24d;
+    --bar-ink: #ffffff;
+    --radius: 4px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    --font-display: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* Theme 2: White Minimal */
+  html[data-theme="minimal"] {
+    --page-bg: #ffffff;
+    --sheet-bg: #ffffff;
+    --tint: #f9fafb;
     --ink: #111827;
     --ink-2: #374151;
     --muted: #6b7280;
     --accent: #111827;
-    --blue: #2563eb;
+    --accent-2: #2563eb;
+    --line: #e5e7eb;
+    --line-soft: #f3f4f6;
+    --bar-bg: rgba(255,255,255,0.92);
+    --bar-border: #e5e7eb;
+    --bar-ink: #111827;
     --radius: 10px;
+    --shadow: none;
+  }
+
+  /* Theme 3: Monochrome Editorial */
+  html[data-theme="editorial"] {
+    --page-bg: #faf9f6;
+    --sheet-bg: #faf9f6;
+    --tint: #f3f1ec;
+    --ink: #141413;
+    --ink-2: #2e2d2a;
+    --muted: #73706a;
+    --accent: #141413;
+    --accent-2: #141413;
+    --line: #d6d3cb;
+    --line-soft: #e7e4dc;
+    --bar-bg: #141413;
+    --bar-border: #141413;
+    --bar-ink: #faf9f6;
+    --radius: 0px;
+    --shadow: none;
+    --font-display: 'Noto Serif KR', 'Pretendard', serif;
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
+    background: var(--page-bg);
     color: var(--ink);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-    font-size: 15px;
+    font-size: 14.5px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    transition: background .2s ease, color .2s ease;
   }
   a { color: inherit; text-decoration: none; }
 
-  .topbar {
+  /* Top Bar + Theme Switcher */
+  .bar {
     position: sticky;
     top: 0;
-    z-index: 20;
-    background: rgba(255, 255, 255, 0.9);
+    z-index: 30;
+    background: var(--bar-bg);
+    color: var(--bar-ink);
+    border-bottom: 2px solid var(--bar-border);
     backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
   }
-  .topbar-inner {
-    max-width: 820px;
+  .bar-inner {
+    max-width: 880px;
     margin: 0 auto;
-    padding: 12px 24px;
+    padding: 10px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-  }
-  .brand {
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .brand-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #10b981;
-    display: inline-block;
-  }
-  .nav {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    font-size: 13.5px;
-    color: var(--muted);
-  }
-  .nav a:hover { color: var(--ink); }
-  .print-btn {
-    appearance: none;
-    border: 1px solid var(--border-strong);
-    background: var(--bg);
-    color: var(--ink);
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 500;
-    padding: 6px 12px;
-    border-radius: 7px;
-    cursor: pointer;
-    transition: background .15s, border-color .15s;
-  }
-  .print-btn:hover { background: var(--surface); border-color: var(--ink); }
-
-  .wrap {
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 52px 24px 80px;
-  }
-
-  /* Hero */
-  .hero {
-    padding-bottom: 36px;
-    border-bottom: 1px solid var(--border);
-  }
-  .hero-kicker {
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin: 0 0 10px;
-  }
-  .hero h1 {
-    margin: 0;
-    font-size: 34px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.2;
-    display: flex;
-    align-items: baseline;
     gap: 12px;
     flex-wrap: wrap;
   }
-  .hero h1 .en {
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--muted);
-    letter-spacing: 0;
-  }
-  .hero-summary {
-    margin: 16px 0 22px;
-    font-size: 16px;
-    color: var(--ink-2);
-    max-width: 640px;
-    line-height: 1.7;
-  }
-  .meta-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 10px 20px;
-    padding: 16px 18px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    font-size: 13.5px;
-    margin-bottom: 20px;
-  }
-  .meta-item {
+  .bar-left {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .bar-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .bar-nav {
+    display: flex;
+    gap: 14px;
+    font-size: 13px;
+    opacity: 0.78;
+  }
+  .bar-nav a:hover { opacity: 1; }
+
+  .bar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .theme-sw {
+    display: inline-flex;
+    background: rgba(128,128,128,0.16);
+    padding: 3px;
+    border-radius: 7px;
     gap: 2px;
   }
-  .meta-label {
-    font-size: 11.5px;
+  .theme-sw button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    font-family: inherit;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--muted);
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background .15s, opacity .15s;
   }
-  .meta-val {
-    color: var(--ink);
+  .theme-sw button.active {
+    background: #ffffff;
+    color: #111827;
+    opacity: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.14);
+  }
+  .bar-btn {
+    appearance: none;
+    border: 1px solid currentColor;
+    opacity: 0.85;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .bar-btn:hover { opacity: 1; }
+
+  /* Main Sheet */
+  .sheet {
+    max-width: 880px;
+    margin: 28px auto 56px;
+    background: var(--sheet-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  html[data-theme="minimal"] .sheet,
+  html[data-theme="editorial"] .sheet {
+    border: none;
+    margin-top: 12px;
+  }
+
+  .doc-head {
+    padding: 38px 40px 30px;
+    border-bottom: 2px solid var(--accent);
+    background: var(--sheet-bg);
+  }
+  html[data-theme="navy"] .doc-head {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  }
+  html[data-theme="minimal"] .doc-head {
+    border-bottom: 1px solid var(--line);
+    padding: 40px 24px 32px;
+  }
+  html[data-theme="editorial"] .doc-head {
+    border-bottom: 1px solid var(--ink);
+    padding: 48px 24px 36px;
+  }
+
+  .doc-kicker {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  .doc-name-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .doc-name-row h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+  html[data-theme="editorial"] .doc-name-row h1 { font-size: 38px; }
+  .doc-name-row .en {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 15px;
     font-weight: 500;
+    color: var(--muted);
+    margin-left: 10px;
   }
-  .links-row {
+  .doc-links {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 13px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--bg);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-2);
-    transition: background .15s, border-color .15s, color .15s;
-  }
-  .pill:hover {
-    background: var(--surface);
-    border-color: var(--border-strong);
-    color: var(--ink);
-  }
-  .pill.primary {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
-  }
-  .pill.primary:hover { background: #1f2937; }
-
-  /* Sections */
-  section {
-    padding: 40px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  section:last-of-type { border-bottom: none; }
-  .sec-title {
-    margin: 0 0 22px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .sec-sub {
+  .doc-links a {
     font-size: 12.5px;
     font-weight: 500;
-    letter-spacing: 0;
-    text-transform: none;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    background: var(--sheet-bg);
+    padding: 5px 12px;
+    border-radius: var(--radius);
+  }
+  .doc-links a:hover {
+    border-color: var(--accent);
+    background: var(--tint);
+  }
+  .doc-summary {
+    margin: 16px 0 22px;
+    color: var(--ink-2);
+    font-size: 15.5px;
+    line-height: 1.72;
+    max-width: 680px;
+  }
+
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--line);
+    font-size: 13.5px;
+    background: var(--sheet-bg);
+  }
+  .info-table th, .info-table td {
+    border: 1px solid var(--line-soft);
+    padding: 9px 14px;
+    text-align: left;
+  }
+  .info-table th {
+    width: 105px;
+    background: var(--tint);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Body Sections */
+  .doc-body { padding: 8px 40px 40px; }
+  html[data-theme="minimal"] .doc-body,
+  html[data-theme="editorial"] .doc-body { padding: 8px 24px 48px; }
+
+  .sec { padding: 30px 0 8px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1.5px solid var(--accent);
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+  }
+  html[data-theme="minimal"] .sec-head { border-bottom: 1px solid var(--line); }
+  .sec-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  html[data-theme="editorial"] .sec-head h2 { font-size: 19px; }
+  .sec-head span {
+    font-size: 12.5px;
+    font-weight: 500;
     color: var(--muted);
   }
 
   /* Career */
-  .career-list {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-  .career-item {
-    display: grid;
-    grid-template-columns: 185px 1fr;
-    gap: 16px;
-  }
-  .career-period {
-    font-size: 13.5px;
-    font-weight: 500;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    padding-top: 2px;
-  }
-  .career-dur {
-    display: block;
-    font-size: 12px;
-    color: #9ca3af;
-    margin-top: 2px;
-  }
-  .career-body h3 {
-    margin: 0;
-    font-size: 16.5px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .career-role {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 2px 8px;
-    border-radius: 6px;
-  }
-  .career-bullets {
-    margin: 10px 0 0;
-    padding-left: 18px;
-    color: var(--ink-2);
-    font-size: 14.5px;
-  }
-  .career-bullets li + li { margin-top: 4px; }
-
-  /* Certs & Edu */
-  .two-col {
-    display: grid;
-    grid-template-columns: 1.25fr 0.95fr;
-    gap: 20px;
-  }
-  .box {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    background: var(--bg);
-  }
-  .box h3 {
-    margin: 0 0 14px;
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .cert-table {
+  .career-table {
     width: 100%;
     border-collapse: collapse;
+    border-top: 1px solid var(--line);
+  }
+  .career-table tr { border-bottom: 1px solid var(--line-soft); }
+  .career-table td { padding: 16px 10px; vertical-align: top; }
+  .c-period {
+    width: 185px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .c-dur {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .c-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 2px;
+  }
+  .c-role {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 8px;
+  }
+  .c-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: var(--ink-2);
     font-size: 14px;
   }
-  .cert-table tr {
-    border-top: 1px solid var(--border);
+  .c-list li + li { margin-top: 3px; }
+
+  /* Two-column tables */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 24px;
   }
-  .cert-table tr:first-child { border-top: none; }
-  .cert-table td {
-    padding: 9px 0;
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--line);
+    font-size: 13.5px;
+    background: var(--sheet-bg);
+  }
+  .data-table th {
+    background: var(--tint);
+    color: var(--accent);
+    font-weight: 600;
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .data-table td {
+    padding: 9px 12px;
+    border-top: 1px solid var(--line-soft);
     vertical-align: middle;
   }
-  .cert-name {
-    font-weight: 500;
-    color: var(--ink);
-  }
-  .cert-meta {
+  .data-table td.r {
     text-align: right;
-    font-size: 12.5px;
     color: var(--muted);
-    font-variant-numeric: tabular-nums;
+    font-size: 12.5px;
     white-space: nowrap;
-    padding-left: 12px;
-  }
-  .edu-block + .edu-block {
-    margin-top: 18px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-  }
-  .edu-school {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .edu-detail {
-    font-size: 13.5px;
-    color: var(--ink-2);
-    margin-top: 2px;
-  }
-  .edu-date {
-    font-size: 12.5px;
-    color: var(--muted);
-    margin-top: 4px;
-    font-variant-numeric: tabular-nums;
   }
 
-  /* Projects / Web Apps */
-  .apps-grid {
+  /* Portfolio / Apps */
+  .apps {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 14px;
   }
-  .app-card {
+  .app {
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--tint);
+    padding: 16px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 18px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bg);
     transition: border-color .15s, background .15s, transform .15s;
   }
-  .app-card:hover {
-    border-color: var(--border-strong);
-    background: var(--surface);
+  html[data-theme="minimal"] .app { border-top-width: 1px; background: #fff; }
+  html[data-theme="editorial"] .app { border-top-width: 2px; background: var(--sheet-bg); }
+  .app:hover {
+    background: var(--sheet-bg);
+    border-color: var(--accent);
     transform: translateY(-2px);
   }
-  .app-tag {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--blue);
-    margin-bottom: 6px;
-    display: block;
-  }
-  .app-card h3 {
+  .app h3 {
     margin: 0 0 6px;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--accent);
   }
-  .app-card p {
-    margin: 0 0 14px;
+  .app p {
+    margin: 0 0 12px;
     font-size: 13px;
-    color: var(--muted);
+    color: var(--ink-2);
     line-height: 1.55;
   }
-  .app-go {
+  .app span {
     font-size: 12.5px;
     font-weight: 600;
-    color: var(--ink);
+    color: var(--accent-2);
   }
 
-  footer {
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 20px 24px 48px;
-    border-top: 1px solid var(--border);
+  .doc-foot {
+    padding: 18px 40px;
+    background: var(--tint);
+    border-top: 1px solid var(--line-soft);
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--muted);
   }
+  html[data-theme="minimal"] .doc-foot,
+  html[data-theme="editorial"] .doc-foot { padding: 18px 24px; background: transparent; }
 
-  @media (max-width: 720px) {
-    .wrap { padding: 32px 18px 60px; }
-    .topbar-inner { padding: 12px 18px; }
-    .nav { display: none; }
-    .career-item { grid-template-columns: 1fr; gap: 6px; }
-    .two-col { grid-template-columns: 1fr; }
-    .apps-grid { grid-template-columns: 1fr; }
+  @media (max-width: 760px) {
+    .sheet { margin: 0; border-left: none; border-right: none; }
+    .doc-head, .doc-body, .doc-foot { padding-left: 18px; padding-right: 18px; }
+    .bar-inner { padding: 10px 16px; }
+    .bar-nav { display: none; }
+    .career-table td { display: block; padding: 10px 0; }
+    .c-period { width: auto; padding-bottom: 2px; }
+    .grid-2, .apps { grid-template-columns: 1fr; }
+    .info-table th { width: 84px; }
   }
 
   @media print {
-    .topbar, .print-btn, .links-row { display: none !important; }
-    .wrap { padding: 0; max-width: none; }
-    section { padding: 22px 0; break-inside: avoid; }
-    .app-card { break-inside: avoid; }
-    body { font-size: 13px; }
+    body { background: #fff !important; font-size: 12.5px; }
+    .bar, .doc-links { display: none !important; }
+    .sheet { margin: 0; border: none; box-shadow: none; max-width: none; background: #fff !important; }
+    .doc-head { padding: 16px 0 18px; }
+    .doc-body { padding: 0; }
+    .sec { padding: 18px 0 4px; break-inside: avoid; }
+    .doc-foot { padding: 14px 0 0; background: #fff; }
   }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>노혜지</a>
-    <nav class="nav" aria-label="섹션 이동">
-      <a href="#career">경력</a>
-      <a href="#certs">자격 · 학력</a>
-      <a href="#apps">웹앱</a>
-    </nav>
-    <button class="print-btn" type="button" onclick="window.print()">인쇄 / PDF 저장</button>
+<header class="bar">
+  <div class="bar-inner">
+    <div class="bar-left">
+      <a class="bar-title" href="#top">노혜지 · 이력서</a>
+      <nav class="bar-nav" aria-label="바로가기">
+        <a href="#career">경력</a>
+        <a href="#certs">자격·학력</a>
+        <a href="#apps">포트폴리오</a>
+      </nav>
+    </div>
+    <div class="bar-right">
+      <div class="theme-sw" role="group" aria-label="디자인 테마 선택">
+        <button type="button" data-set-theme="navy" class="active">네이비 기업형</button>
+        <button type="button" data-set-theme="minimal">화이트 미니멀</button>
+        <button type="button" data-set-theme="editorial">모노톤 흑백</button>
+      </div>
+      <button class="bar-btn" type="button" onclick="window.print()">PDF 인쇄</button>
+    </div>
   </div>
 </header>
 
-<main class="wrap" id="top">
-  <section class="hero" aria-labelledby="hero-name">
-    <p class="hero-kicker">Resume &amp; Portfolio</p>
-    <h1 id="hero-name">노혜지 <span class="en">Noh Hyeji</span></h1>
-    <p class="hero-summary">
-      학원 원무행정, 호텔 프론트 운영, 공공기관 행정·정산까지 13년 넘게 현장을 맡아 왔습니다.
-      맡은 일은 기한 안에 마무리하고, 필요한 도구는 직접 만들어 업무에 바로 쓰는 편입니다.
+<main class="sheet" id="top">
+  <div class="doc-head">
+    <p class="doc-kicker">Curriculum Vitae &amp; Portfolio</p>
+    <div class="doc-name-row">
+      <h1>노혜지 <span class="en">Noh Hyeji</span></h1>
+      <div class="doc-links">
+        <a href="mailto:znqm@naver.com">이메일</a>
+        <a href="https://blog.naver.com/znqm" target="_blank" rel="noopener">블로그</a>
+        <a href="https://www.instagram.com/hyeji.no" target="_blank" rel="noopener">인스타그램</a>
+      </div>
+    </div>
+    <p class="doc-summary">
+      학원 원무행정, 호텔 프론트 운영, 공공기관 행정·정산까지 13년 이상 현장을 책임져 왔습니다.
+      맡은 업무는 기한 내 정확하게 마무리하며, 디지털 도구 활용과 실무 대응력을 갖추고 있습니다.
     </p>
 
-    <div class="meta-grid">
-      <div class="meta-item">
-        <span class="meta-label">생년월일</span>
-        <span class="meta-val">1987.07.03</span>
+    <table class="info-table" aria-label="기본 인적사항">
+      <tbody>
+        <tr>
+          <th>생년월일</th><td>1987년 7월 3일</td>
+          <th>연락처</th><td>010-2445-****</td>
+        </tr>
+        <tr>
+          <th>거주지</th><td>부산광역시 기장군 기장읍 한신아파트</td>
+          <th>이메일</th><td>znqm@naver.com</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="doc-body">
+    <section class="sec" id="career" aria-labelledby="career-h">
+      <div class="sec-head">
+        <h2 id="career-h">경력사항</h2>
+        <span>총 경력 13년+</span>
       </div>
-      <div class="meta-item">
-        <span class="meta-label">거주지</span>
-        <span class="meta-val">부산광역시 기장군 기장읍 한신아파트</span>
+      <table class="career-table">
+        <tbody>
+          <tr>
+            <td class="c-period">2026.01 ~ 2026.08<span class="c-dur">8개월 · 계약만료</span></td>
+            <td>
+              <div class="c-title">기장군선거관리위원회 <span class="c-role">사무보조 (계약직)</span></div>
+              <ul class="c-list">
+                <li>전화 응대 및 민원 접수</li>
+                <li>급여·수당 엑셀 정산 및 지원단 행정 보조</li>
+                <li>선거법 위반 제보 취합 및 SNS 단속 지원</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td class="c-period">2020.07 ~ 2026.01<span class="c-dur">5년 7개월</span></td>
+            <td>
+              <div class="c-title">호텔오월로 <span class="c-role">프론트 · 고객응대</span></div>
+              <ul class="c-list">
+                <li>예약사이트 관리·체크인/아웃·결제 및 고객 응대</li>
+                <li>무인시스템·객실 PC·시설 및 주차·차량 관리</li>
+                <li>청소인력 관리, 객실 점검 및 야간 홀·비품 관리</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td class="c-period">2013.03 ~ 2020.06<span class="c-dur">7년 4개월</span></td>
+            <td>
+              <div class="c-title">부곡종로엠스쿨학원 <span class="c-role">학원 데스크 · 원무행정</span></div>
+              <ul class="c-list">
+                <li>전화·학부모·학생 상담 응대 및 수강료 수납·출결 관리</li>
+                <li>교재·비품 관리 및 학원 행사·SNS 홍보 등 원무행정 전반</li>
+                <li>초등 저학년·중등 암기과목 지도 및 고등 자습 감독</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td class="c-period">2011.03 ~ 2011.05<span class="c-dur">3개월</span></td>
+            <td>
+              <div class="c-title">21센츄리시티관리사무소 <span class="c-role">사원 · 안내데스크</span></div>
+              <ul class="c-list">
+                <li>관리비 부과·고지서 발행·배부 및 전출자 중간정산</li>
+                <li>내용증명 배부 등 단지 행정·전산 업무</li>
+                <li>방문·전화 민원 응대</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sec" id="certs" aria-labelledby="certs-h">
+      <div class="sec-head">
+        <h2 id="certs-h">자격면허 및 학력사항</h2>
+        <span>실무 활용 순</span>
       </div>
-      <div class="meta-item">
-        <span class="meta-label">연락처</span>
-        <span class="meta-val">010-2445-****</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">이메일</span>
-        <span class="meta-val">znqm@naver.com</span>
-      </div>
-    </div>
-
-    <div class="links-row">
-      <a class="pill primary" href="mailto:znqm@naver.com">이메일 보내기</a>
-      <a class="pill" href="https://blog.naver.com/znqm" target="_blank" rel="noopener">네이버 블로그</a>
-      <a class="pill" href="https://www.instagram.com/hyeji.no" target="_blank" rel="noopener">인스타그램</a>
-    </div>
-  </section>
-
-  <section id="career" aria-labelledby="career-title">
-    <h2 class="sec-title" id="career-title">
-      <span>경력</span>
-      <span class="sec-sub">총 13년+</span>
-    </h2>
-
-    <div class="career-list">
-      <article class="career-item">
-        <div class="career-period">
-          2026.01 — 2026.08
-          <span class="career-dur">8개월 · 계약만료</span>
-        </div>
-        <div class="career-body">
-          <h3>기장군선거관리위원회 <span class="career-role">사무보조 (계약직)</span></h3>
-          <ul class="career-bullets">
-            <li>전화 응대 및 민원 접수</li>
-            <li>급여·수당 엑셀 정산 및 지원단 행정 보조</li>
-            <li>선거법 위반 제보 취합 및 SNS 단속 지원</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="career-item">
-        <div class="career-period">
-          2020.07 — 2026.01
-          <span class="career-dur">5년 7개월</span>
-        </div>
-        <div class="career-body">
-          <h3>호텔오월로 <span class="career-role">프론트 · 고객응대</span></h3>
-          <ul class="career-bullets">
-            <li>예약사이트 관리·체크인/아웃·결제 및 고객 응대</li>
-            <li>무인시스템·객실 PC·시설 및 주차·차량 관리</li>
-            <li>청소인력 관리, 객실 점검 및 야간 홀·비품 관리</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="career-item">
-        <div class="career-period">
-          2013.03 — 2020.06
-          <span class="career-dur">7년 4개월</span>
-        </div>
-        <div class="career-body">
-          <h3>부곡종로엠스쿨학원 <span class="career-role">학원 데스크 · 원무행정</span></h3>
-          <ul class="career-bullets">
-            <li>전화·학부모·학생 상담 응대 및 수강료 수납·출결 관리</li>
-            <li>교재·비품 관리 및 학원 행사·SNS 홍보 등 원무행정 전반</li>
-            <li>초등 저학년·중등 암기과목 지도 및 고등 자습 감독</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="career-item">
-        <div class="career-period">
-          2011.03 — 2011.05
-          <span class="career-dur">3개월</span>
-        </div>
-        <div class="career-body">
-          <h3>21센츄리시티관리사무소 <span class="career-role">사원 · 안내데스크</span></h3>
-          <ul class="career-bullets">
-            <li>관리비 부과·고지서 발행·배부 및 전출자 중간정산</li>
-            <li>내용증명 배부 등 단지 행정·전산 업무</li>
-            <li>방문·전화 민원 응대</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="certs" aria-labelledby="certs-title">
-    <h2 class="sec-title" id="certs-title">
-      <span>자격 &amp; 학력</span>
-      <span class="sec-sub">실무 활용 순</span>
-    </h2>
-
-    <div class="two-col">
-      <div class="box">
-        <h3>보유 자격 · 면허</h3>
-        <table class="cert-table">
+      <div class="grid-2">
+        <table class="data-table" aria-label="보유 자격 및 면허">
+          <thead>
+            <tr><th>자격·면허명</th><th style="text-align:right">취득 · 발행기관</th></tr>
+          </thead>
           <tbody>
-            <tr><td class="cert-name">운전면허 1종 보통 (자차 보유)</td><td class="cert-meta">2009 · 도로교통공단</td></tr>
-            <tr><td class="cert-name">컴퓨터활용능력 2급</td><td class="cert-meta">2026.10 · 대한상공회의소</td></tr>
-            <tr><td class="cert-name">ITQ OA 마스터</td><td class="cert-meta">2026.11 · 한국생산성본부</td></tr>
-            <tr><td class="cert-name">전산회계 2급</td><td class="cert-meta">2026.12.24 발표 예정 · 한국세무사회</td></tr>
-            <tr><td class="cert-name">보육교사 2급</td><td class="cert-meta">2017.03 · 여성가족부</td></tr>
-            <tr><td class="cert-name">PC정비사 2급</td><td class="cert-meta">2015.09 · 한국정보통신자격협회</td></tr>
-            <tr><td class="cert-name">사진기능사</td><td class="cert-meta">2015.06 · 한국산업인력공단</td></tr>
-            <tr><td class="cert-name">워드프로세서 3급</td><td class="cert-meta">1999.11 · 대한상공회의소</td></tr>
+            <tr><td><strong>운전면허 1종 보통 (자차 보유)</strong></td><td class="r">2009 · 도로교통공단</td></tr>
+            <tr><td><strong>컴퓨터활용능력 2급</strong></td><td class="r">2026.10 · 대한상공회의소</td></tr>
+            <tr><td><strong>ITQ OA 마스터</strong></td><td class="r">2026.11 · 한국생산성본부</td></tr>
+            <tr><td>전산회계 2급</td><td class="r">2026.12.24 발표 예정 · 한국세무사회</td></tr>
+            <tr><td>보육교사 2급</td><td class="r">2017.03 · 여성가족부</td></tr>
+            <tr><td>PC정비사 2급</td><td class="r">2015.09 · 한국정보통신자격협회</td></tr>
+            <tr><td>사진기능사</td><td class="r">2015.06 · 한국산업인력공단</td></tr>
+            <tr><td>워드프로세서 3급</td><td class="r">1999.11 · 대한상공회의소</td></tr>
+          </tbody>
+        </table>
+
+        <table class="data-table" aria-label="학력 및 교육 이수">
+          <thead>
+            <tr><th>학력 · 교육</th><th style="text-align:right">기간 · 비고</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>동아대학교</strong><br><span style="color:var(--muted);font-size:12.5px">국어국문학과 · 4년제 졸업</span></td>
+              <td class="r">2009.02 ~ 2013.02<br>부산</td>
+            </tr>
+            <tr>
+              <td><strong>전산회계 1급 · FAT 1급 실무</strong><br><span style="color:var(--muted);font-size:12.5px">국민내일배움카드 직무교육</span></td>
+              <td class="r">2026.12<br>수료</td>
+            </tr>
           </tbody>
         </table>
       </div>
+    </section>
 
-      <div class="box">
-        <h3>학력 &amp; 교육</h3>
-        <div class="edu-block">
-          <div class="edu-school">동아대학교</div>
-          <div class="edu-detail">국어국문학과 · 4년제 졸업</div>
-          <div class="edu-date">2009.02 — 2013.02 · 부산</div>
-        </div>
-        <div class="edu-block">
-          <div class="edu-school">전산회계 1급 · FAT 1급 실무 과정</div>
-          <div class="edu-detail">국민내일배움카드 직무교육 수료</div>
-          <div class="edu-date">2026.12</div>
-        </div>
+    <section class="sec" id="apps" aria-labelledby="apps-h">
+      <div class="sec-head">
+        <h2 id="apps-h">디지털 실무 · 직접 제작한 학습 웹앱</h2>
+        <span>AI 활용 제작</span>
       </div>
-    </div>
-  </section>
+      <div class="apps">
+        <a class="app" href="https://hyeji800-rgb.github.io/accounting-quiz/" target="_blank" rel="noopener">
+          <div>
+            <h3>전산회계 1급 학습 웹앱</h3>
+            <p>기출 문제, 분개·결산 해설, 오답노트를 한 화면에 정리해 반복 학습하는 웹앱입니다.</p>
+          </div>
+          <span>바로가기 →</span>
+        </a>
+        <a class="app" href="https://hyeji800-rgb.github.io/tax2-quiz/" target="_blank" rel="noopener">
+          <div>
+            <h3>전산세무 2급 학습 웹앱</h3>
+            <p>이론·실무 기출문제와 그림 자료를 모아 시험 대비용으로 만든 학습 웹앱입니다.</p>
+          </div>
+          <span>바로가기 →</span>
+        </a>
+        <a class="app" href="https://hyeji800-rgb.github.io/kapp-pet-quiz/" target="_blank" rel="noopener">
+          <div>
+            <h3>KAPP 애견미용사 학습 웹앱</h3>
+            <p>교재 원문과 예상 문제를 정리해 필기 시험을 준비하려고 만든 학습 웹앱입니다.</p>
+          </div>
+          <span>바로가기 →</span>
+        </a>
+      </div>
+    </section>
+  </div>
 
-  <section id="apps" aria-labelledby="apps-title">
-    <h2 class="sec-title" id="apps-title">
-      <span>직접 만든 학습 웹앱</span>
-      <span class="sec-sub">AI 도구 활용 제작 · GitHub Pages 운영</span>
-    </h2>
-
-    <div class="apps-grid">
-      <a class="app-card" href="https://hyeji800-rgb.github.io/accounting-quiz/" target="_blank" rel="noopener">
-        <div>
-          <span class="app-tag">Web App</span>
-          <h3>전산회계 1급 학습 웹앱</h3>
-          <p>기출 문제, 분개·결산 해설, 오답노트를 한 화면에 정리해 반복 학습하는 웹앱입니다.</p>
-        </div>
-        <span class="app-go">열기 →</span>
-      </a>
-
-      <a class="app-card" href="https://hyeji800-rgb.github.io/tax2-quiz/" target="_blank" rel="noopener">
-        <div>
-          <span class="app-tag">Web App</span>
-          <h3>전산세무 2급 학습 웹앱</h3>
-          <p>이론·실무 기출문제와 그림 자료를 모아 시험 대비용으로 만든 학습 웹앱입니다.</p>
-        </div>
-        <span class="app-go">열기 →</span>
-      </a>
-
-      <a class="app-card" href="https://hyeji800-rgb.github.io/kapp-pet-quiz/" target="_blank" rel="noopener">
-        <div>
-          <span class="app-tag">Web App</span>
-          <h3>KAPP 애견미용사 학습 웹앱</h3>
-          <p>교재 원문과 예상 문제를 정리해 필기 시험을 준비하려고 만든 학습 웹앱입니다.</p>
-        </div>
-        <span class="app-go">열기 →</span>
-      </a>
-    </div>
-  </section>
+  <footer class="doc-foot">
+    <span>노혜지 이력서 · 경력기술서</span>
+    <span>2026.12 기준</span>
+  </footer>
 </main>
 
-<footer>
-  <span>노혜지 · Resume &amp; Portfolio</span>
-  <span>Updated 2026.12</span>
-</footer>
-
+<script>
+(function(){
+  var root = document.documentElement;
+  var btns = document.querySelectorAll('[data-set-theme]');
+  function apply(t){
+    if (['navy','minimal','editorial'].indexOf(t) < 0) t = 'navy';
+    root.setAttribute('data-theme', t);
+    btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-set-theme') === t); });
+    try { localStorage.setItem('pf_theme', t); } catch(e){}
+  }
+  var q = new URLSearchParams(location.search).get('theme');
+  var saved = null;
+  try { saved = localStorage.getItem('pf_theme'); } catch(e){}
+  apply(q || saved || 'navy');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-set-theme')); });
+  });
+})();
+</script>
 </body>
 </html>
