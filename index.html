@@ -112,6 +112,35 @@
   table.tbl .sub { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
   table.tbl ul { margin: 4px 0 0; padding-left: 15px; color: var(--ink-2); font-size: 12.5px; line-height: 1.65; }
 
+  /* Vertical Timeline for Career */
+  .timeline {
+    position: relative;
+    border-top: 1.5px solid var(--border-strong);
+    padding: 18px 0 4px 22px;
+  }
+  .timeline::before {
+    content: ""; position: absolute; left: 5px; top: 26px; bottom: 18px;
+    width: 1.5px; background: var(--border);
+  }
+  .tl-item { position: relative; padding-bottom: 20px; }
+  .tl-item:last-child { padding-bottom: 4px; }
+  .tl-dot {
+    position: absolute; left: -21px; top: 5px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--samsung);
+  }
+  .tl-item:first-child .tl-dot { background: var(--samsung); }
+  .tl-date {
+    font-size: 12px; font-weight: 700; color: var(--samsung);
+    margin-bottom: 3px;
+  }
+  .tl-date span { color: var(--muted); font-weight: 500; margin-left: 6px; }
+  .tl-title { font-size: 14.5px; font-weight: 800; color: var(--ink); }
+  .tl-role { font-size: 12.5px; font-weight: 600; color: var(--muted); margin: 1px 0 6px; }
+  .tl-item ul {
+    margin: 0; padding-left: 15px; font-size: 12.5px; color: var(--ink-2); line-height: 1.7;
+  }
+
   .cert-btn {
     border: none; background: transparent; padding: 0; font: inherit; color: var(--ink);
     font-weight: 700; cursor: pointer; text-align: left;
@@ -248,51 +277,54 @@
     </table>
 
     <div class="sec-title">경력 사항</div>
-    <table class="tbl">
-      <tr>
-        <td class="date-col">2026.01 ~ 2026.08<span class="sub">8개월</span></td>
-        <td>
-          <b>기장군선거관리위원회</b> · 사무보조 (계약직 · 계약만료)
-          <ul>
-            <li>전화 응대 및 선거 관련 민원 접수</li>
-            <li>급여·수당 엑셀 정산 및 지원단 행정 보조</li>
-            <li>선거법 위반 제보 취합 및 SNS 단속 지원</li>
-          </ul>
-        </td>
-      </tr>
-      <tr>
-        <td class="date-col">2020.07 ~ 2026.01<span class="sub">5년 7개월</span></td>
-        <td>
-          <b>호텔오월로</b> · 프론트 · 고객응대
-          <ul>
-            <li>예약사이트 관리·체크인/아웃·결제 및 고객 응대</li>
-            <li>무인시스템·객실 PC·시설 및 주차·차량 관리</li>
-            <li>청소인력 관리, 객실 점검 및 야간 홀·비품 관리</li>
-          </ul>
-        </td>
-      </tr>
-      <tr>
-        <td class="date-col">2013.03 ~ 2020.06<span class="sub">7년 4개월</span></td>
-        <td>
-          <b>부곡종로엠스쿨학원</b> · 학원 데스크 · 원무행정
-          <ul>
-            <li>전화·학부모·학생 상담 응대 및 수강료 수납·출결 관리</li>
-            <li>교재·비품 관리 및 학원 행사·SNS 홍보 등 원무행정 전반</li>
-            <li>초등 저학년·중등 암기과목 지도 및 고등 자습 감독</li>
-          </ul>
-        </td>
-      </tr>
-      <tr>
-        <td class="date-col">2011.03 ~ 2011.05<span class="sub">3개월</span></td>
-        <td>
-          <b>21센츄리시티관리사무소</b> · 사원 · 안내데스크
-          <ul>
-            <li>관리비 부과·고지서 발행·배부 및 전출자 중간정산</li>
-            <li>내용증명 배부 등 단지 행정·전산 업무 및 민원 응대</li>
-          </ul>
-        </td>
-      </tr>
-    </table>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2026.01 ~ 2026.08 <span>8개월</span></div>
+        <div class="tl-title">기장군선거관리위원회</div>
+        <div class="tl-role">사무보조 · 계약직 (계약만료)</div>
+        <ul>
+          <li>전화 응대 및 선거 관련 민원 접수</li>
+          <li>급여·수당 엑셀 정산 및 지원단 행정 보조</li>
+          <li>선거법 위반 제보 취합 및 SNS 단속 지원</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2020.07 ~ 2026.01 <span>5년 7개월</span></div>
+        <div class="tl-title">호텔오월로</div>
+        <div class="tl-role">프론트 · 고객응대</div>
+        <ul>
+          <li>예약사이트 관리·체크인/아웃·결제 및 고객 응대</li>
+          <li>무인시스템·객실 PC·시설 및 주차·차량 관리</li>
+          <li>청소인력 관리, 객실 점검 및 야간 홀·비품 관리</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2013.03 ~ 2020.06 <span>7년 4개월</span></div>
+        <div class="tl-title">부곡종로엠스쿨학원</div>
+        <div class="tl-role">학원 데스크 · 원무행정</div>
+        <ul>
+          <li>전화·학부모·학생 상담 응대 및 수강료 수납·출결 관리</li>
+          <li>교재·비품 관리 및 학원 행사·SNS 홍보 등 원무행정 전반</li>
+          <li>초등 저학년·중등 암기과목 지도 및 고등 자습 감독</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2011.03 ~ 2011.05 <span>3개월</span></div>
+        <div class="tl-title">21센츄리시티관리사무소</div>
+        <div class="tl-role">사원 · 안내데스크</div>
+        <ul>
+          <li>관리비 부과·고지서 발행·배부 및 전출자 중간정산</li>
+          <li>내용증명 배부 등 단지 행정·전산 업무 및 민원 응대</li>
+        </ul>
+      </div>
+    </div>
 
     <div class="sec-title">자격 · 면허 <small>항목을 누르면 상세 정보를 볼 수 있습니다</small></div>
     <table class="tbl" id="certList">
