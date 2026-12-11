@@ -511,7 +511,7 @@ document.getElementById('certList').addEventListener('click', (e) => {
 document.getElementById('mClose').addEventListener('click', () => modal.classList.remove('open'));
 modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
 
-// Audio & Image Local Previewers
+// Audio & Image Local Previewers with Delete
 document.getElementById('audioUpload').addEventListener('change', (e) => {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
@@ -519,20 +519,34 @@ document.getElementById('audioUpload').addEventListener('change', (e) => {
   const meta = document.getElementById('audioMeta');
   player.src = URL.createObjectURL(file);
   player.style.display = 'block';
-  meta.textContent = '🎵 ' + file.name;
+  meta.innerHTML = '🎵 ' + file.name + ' <button type="button" id="audioClear" style="margin-left:8px;border:1px solid var(--border);background:#fff;border-radius:4px;padding:1px 7px;font-size:11px;cursor:pointer">삭제</button>';
   meta.style.display = 'block';
+  document.getElementById('audioClear').onclick = () => {
+    player.pause(); player.removeAttribute('src'); player.style.display = 'none';
+    meta.style.display = 'none'; e.target.value = '';
+  };
   player.play().catch(() => {});
 });
 
 document.getElementById('imgUpload').addEventListener('change', (e) => {
   const box = document.getElementById('imgPreview');
   Array.from(e.target.files || []).forEach(file => {
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'position:relative;display:inline-block';
     const img = document.createElement('img');
     img.src = URL.createObjectURL(file);
     img.alt = file.name;
-    img.style.cssText = 'width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--border)';
-    box.appendChild(img);
+    img.style.cssText = 'width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--border);display:block';
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.textContent = '×';
+    del.style.cssText = 'position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:1px solid var(--border);background:#fff;color:#111;font-size:13px;line-height:1;cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.2)';
+    del.onclick = () => wrap.remove();
+    wrap.appendChild(img);
+    wrap.appendChild(del);
+    box.appendChild(wrap);
   });
+  e.target.value = '';
 });
 </script>
 </body>
