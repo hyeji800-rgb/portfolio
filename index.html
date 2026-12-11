@@ -4,173 +4,173 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="color-scheme" content="only light" />
-<title>노혜지 · 포트폴리오</title>
+<title>노혜지 · 이력서 &amp; AI 포트폴리오</title>
 <style>
   :root {
     color-scheme: light only;
     --bg: #ffffff;
-    --surface: #f8fafc;
-    --border: #e5e7eb;
+    --surface: #f7f8fa;
+    --border: #dfe3e8;
+    --border-strong: #1f2937;
     --ink: #111827;
     --ink-2: #374151;
     --muted: #6b7280;
-    --accent: #2563eb;
-    --accent-soft: #eff6ff;
+    --samsung: #1428a0;
+    --samsung-soft: #eef2ff;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; }
   body {
     margin: 0; padding: 0;
     background: var(--bg); color: var(--ink);
     font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-    line-height: 1.65;
+    line-height: 1.6;
     word-break: keep-all;
     overflow-wrap: break-word;
   }
 
-  /* Sticky Top Bar */
-  .nav {
+  /* Top Header & 2 Clean Tabs */
+  .topbar {
     position: sticky; top: 0; z-index: 30;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
   }
-  .nav-inner {
-    max-width: 760px; margin: 0 auto; padding: 11px 18px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  .topbar-inner {
+    max-width: 780px; margin: 0 auto; padding: 0 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    height: 52px;
   }
   .brand {
     font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink);
-    text-decoration: none; display: flex; align-items: center; gap: 8px; white-space: nowrap;
-  }
-  .brand-badge {
-    font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent); letter-spacing: 0.04em;
-  }
-  .nav-links { display: none; gap: 18px; align-items: center; }
-  @media (min-width: 680px) { .nav-links { display: flex; } }
-  .nav-links a {
-    font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap;
-  }
-  .nav-links a:hover { color: var(--ink); }
-  .bgm-btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 12px; border-radius: 999px;
-    border: 1px solid var(--border); background: var(--bg);
-    color: var(--ink-2); font-size: 12px; font-weight: 600; cursor: pointer;
-    font-family: inherit; white-space: nowrap;
-  }
-  .bgm-btn.playing { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-  .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
-  .eq span { width: 2px; height: 4px; background: currentColor; border-radius: 2px; }
-  .bgm-btn.playing .eq span:nth-child(1) { animation: eq 0.7s infinite ease-in-out; }
-  .bgm-btn.playing .eq span:nth-child(2) { animation: eq 0.55s 0.15s infinite ease-in-out; }
-  .bgm-btn.playing .eq span:nth-child(3) { animation: eq 0.8s 0.3s infinite ease-in-out; }
-  @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 10px; } }
-
-  /* Container */
-  .wrap {
-    max-width: 760px; margin: 0 auto;
-    padding: 28px 18px calc(56px + env(safe-area-inset-bottom));
-  }
-
-  /* Hero: Borderless & Clean */
-  .hero { padding-bottom: 26px; border-bottom: 1px solid var(--border); }
-  .profile-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
-  .avatar {
-    width: 72px; height: 92px; flex-shrink: 0;
-    border-radius: 10px; object-fit: cover;
-    border: 1px solid var(--border); background: var(--surface);
-  }
-  .hero-name {
-    margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2;
-  }
-  .hero-sub {
-    margin: 5px 0 0; font-size: 13px; font-weight: 600; color: var(--accent);
     white-space: nowrap;
   }
-  .hero-desc {
-    margin: 0 0 16px; font-size: 14px; color: var(--ink-2); line-height: 1.75;
+  .nav-tabs {
+    display: flex; align-items: stretch; gap: 4px; height: 100%;
   }
-  .contact-line {
-    display: flex; flex-wrap: wrap; gap: 8px 14px;
-    font-size: 12.5px; color: var(--muted);
+  .nav-tab {
+    border: none; background: transparent; cursor: pointer; font-family: inherit;
+    font-size: 13.5px; font-weight: 700; color: var(--muted);
+    padding: 0 12px; position: relative; white-space: nowrap;
   }
-  .contact-line a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--border); }
-  .contact-line a:hover { color: var(--accent); border-color: var(--accent); }
-
-  /* Sections */
-  section { margin-top: 32px; }
-  .sec-head { margin-bottom: 12px; }
-  .sec-head h2 {
-    margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink);
+  .nav-tab[aria-selected="true"] {
+    color: var(--samsung);
   }
-  .sec-head p {
-    margin: 3px 0 0; font-size: 12.5px; color: var(--muted);
+  .nav-tab[aria-selected="true"]::after {
+    content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2.5px;
+    background: var(--samsung); border-radius: 2px 2px 0 0;
   }
 
-  /* Compact 1-Row App List */
-  .list-group {
-    border-top: 1px solid var(--border);
+  .wrap {
+    max-width: 780px; margin: 0 auto;
+    padding: 24px 18px calc(56px + env(safe-area-inset-bottom));
   }
-  .app-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 13px 4px;
+  .panel[hidden] { display: none; }
+
+  /* ===== TAB 1: SAMSUNG-STYLE CLEAN RESUME ===== */
+  .doc-head {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding-bottom: 18px; border-bottom: 2px solid var(--border-strong);
+  }
+  .photo {
+    width: 78px; height: 100px; flex-shrink: 0;
+    object-fit: cover; border: 1px solid var(--border); background: var(--surface);
+  }
+  .doc-title-area { flex: 1; min-width: 0; }
+  .doc-kicker {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--samsung);
+    margin: 0 0 2px;
+  }
+  .doc-name {
+    margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .doc-meta {
+    margin: 6px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.65;
+  }
+  .doc-meta span { display: inline-block; margin-right: 12px; }
+
+  .sec-title {
+    margin: 26px 0 8px; font-size: 14px; font-weight: 800; color: var(--samsung);
+    letter-spacing: -0.01em; display: flex; align-items: center; justify-content: space-between;
+  }
+  .sec-title small { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+
+  /* Clean Formal Tables */
+  table.tbl {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    border-top: 1.5px solid var(--border-strong);
+  }
+  table.tbl th, table.tbl td {
+    padding: 9px 10px; border-bottom: 1px solid var(--border);
+    text-align: left; vertical-align: top;
+  }
+  table.tbl th {
+    background: var(--surface); color: var(--ink-2); font-weight: 700;
+    width: 24%; white-space: nowrap; font-size: 12.5px;
+  }
+  table.tbl td { color: var(--ink); }
+  table.tbl .date-col { width: 28%; color: var(--ink-2); font-size: 12px; white-space: nowrap; }
+  table.tbl .sub { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  table.tbl ul { margin: 4px 0 0; padding-left: 15px; color: var(--ink-2); font-size: 12.5px; line-height: 1.65; }
+
+  .cert-btn {
+    border: none; background: transparent; padding: 0; font: inherit; color: var(--ink);
+    font-weight: 700; cursor: pointer; text-align: left;
+  }
+  .cert-btn:hover { color: var(--samsung); text-decoration: underline; }
+  .cert-hint { font-size: 11.5px; color: var(--samsung); font-weight: 600; white-space: nowrap; }
+
+  .intro-box {
+    border-top: 1.5px solid var(--border-strong);
     border-bottom: 1px solid var(--border);
-    text-decoration: none; color: inherit;
-    transition: background 0.15s ease;
+    padding: 14px 4px; font-size: 13.5px; color: var(--ink-2); line-height: 1.8;
   }
-  .app-row:hover { background: var(--surface); }
-  .app-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .app-ico {
-    width: 36px; height: 36px; flex-shrink: 0; border-radius: 9px;
+
+  .port-cta {
+    margin-top: 24px; padding: 14px 16px;
     background: var(--surface); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    cursor: pointer; width: 100%; font-family: inherit; text-align: left;
+  }
+  .port-cta b { display: block; font-size: 13.5px; color: var(--ink); }
+  .port-cta span { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .port-cta .go { font-size: 12.5px; font-weight: 700; color: var(--samsung); white-space: nowrap; }
+
+  /* ===== TAB 2: AI PORTFOLIO SHOWCASE ===== */
+  .port-head {
+    padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 22px;
+  }
+  .port-head h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .port-head p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+  .cat-title {
+    margin: 26px 0 10px; font-size: 14px; font-weight: 800; color: var(--ink);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .list-line { border-top: 1px solid var(--border); }
+  .work-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 13px 2px; border-bottom: 1px solid var(--border);
+    text-decoration: none; color: inherit;
+  }
+  .work-row:hover { background: var(--surface); }
+  .work-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .work-ico {
+    width: 36px; height: 36px; flex-shrink: 0; border-radius: 8px;
+    background: var(--samsung-soft); color: var(--samsung);
     display: grid; place-items: center; font-size: 17px;
   }
-  .app-info { min-width: 0; }
-  .app-info b { display: block; font-size: 14.5px; font-weight: 700; color: var(--ink); }
-  .app-info span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 1px; }
-  .row-arrow {
-    flex-shrink: 0; font-size: 12px; font-weight: 600; color: var(--accent);
-    white-space: nowrap;
-  }
+  .work-info b { display: block; font-size: 14px; font-weight: 700; }
+  .work-info span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+  .work-go { font-size: 12px; font-weight: 700; color: var(--samsung); white-space: nowrap; }
 
-  /* Career Timeline List (No Heavy Boxes) */
-  .career-row {
-    padding: 15px 2px;
-    border-bottom: 1px solid var(--border);
+  .slot-row {
+    padding: 14px 12px; background: var(--surface); border: 1px dashed var(--border);
+    font-size: 12.5px; color: var(--muted);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .career-top {
-    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px;
-  }
-  .career-top b { font-size: 15px; font-weight: 700; color: var(--ink); }
-  .career-top span { font-size: 12.5px; font-weight: 600; color: var(--accent); white-space: nowrap; }
-  .career-role { font-size: 12.5px; color: var(--muted); margin: 3px 0 8px; font-weight: 600; }
-  .career-row ul {
-    margin: 0; padding-left: 16px; font-size: 13px; color: var(--ink-2); line-height: 1.75;
-  }
+  .slot-row b { color: var(--ink-2); }
 
-  /* Certs & Education Clean Rows (Interactive!) */
-  .edu-bar {
-    font-size: 13px; color: var(--ink-2);
-    padding: 10px 12px; background: var(--surface); border-radius: 8px;
-    margin-bottom: 10px;
-  }
-  .cert-row {
-    width: 100%; background: none; border: none; border-bottom: 1px solid var(--border);
-    padding: 12px 4px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    text-align: left; cursor: pointer; font-family: inherit; color: inherit;
-    transition: background 0.15s ease;
-  }
-  .cert-row:hover { background: var(--surface); }
-  .cert-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; }
-  .cert-main b { font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; }
-  .cert-main span { font-size: 12.5px; color: var(--muted); }
-  .cert-tag {
-    flex-shrink: 0; font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap;
-  }
-
-  /* Modal for Cert Details */
+  /* Cert Modal */
   .modal-bg {
     position: fixed; inset: 0; z-index: 50;
     background: rgba(17, 24, 39, 0.45);
@@ -178,210 +178,239 @@
   }
   .modal-bg.open { display: flex; }
   .modal-box {
-    width: 100%; max-width: 360px; background: #fff; border-radius: 14px;
-    padding: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+    width: 100%; max-width: 350px; background: #fff; border-radius: 10px;
+    padding: 18px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
   }
   .modal-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
   }
-  .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+  .modal-head h3 { margin: 0; font-size: 15.5px; font-weight: 800; }
   .modal-close {
-    border: none; background: var(--surface); color: var(--ink-2);
-    border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--border); background: #fff; color: var(--ink-2);
+    border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
-  .modal-kv { font-size: 13.5px; color: var(--ink-2); line-height: 1.8; }
+  .modal-kv { font-size: 13px; line-height: 1.8; }
   .modal-kv div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
   .modal-kv span { color: var(--muted); }
   .modal-kv b { color: var(--ink); font-weight: 600; text-align: right; }
 
   footer {
-    margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--border);
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
-    font-size: 12px; color: var(--muted);
+    margin-top: 38px; padding-top: 14px; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  @media (max-width: 520px) {
+    table.tbl th { width: 28%; }
+    table.tbl .date-col { white-space: normal; width: 30%; }
   }
 </style>
 </head>
 <body>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="#">노혜지 <span class="brand-badge">PORTFOLIO</span></a>
-    <div class="nav-links">
-      <a href="#apps">AI 웹앱</a>
-      <a href="#career">실무 경력</a>
-      <a href="#certs">학력·자격</a>
-    </div>
-    <button class="bgm-btn" id="bgmBtn" type="button">
-      <span class="eq"><span></span><span></span><span></span></span>
-      <span id="bgmLabel">BGM 켜기</span>
-    </button>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">노혜지</div>
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab" type="button" role="tab" data-tab="resume" aria-selected="true">이력서</button>
+      <button class="nav-tab" type="button" role="tab" data-tab="portfolio" aria-selected="false">AI 포트폴리오</button>
+    </nav>
   </div>
-</nav>
+</header>
 
 <main class="wrap">
-  <!-- HERO -->
-  <header class="hero">
-    <div class="profile-row">
-      <img class="avatar" src="profile.jpg" alt="노혜지 증명사진" />
-      <div>
-        <h1 class="hero-name">노혜지</h1>
-        <p class="hero-sub">성실한 협업 · 꼼꼼한 확인 · AI 활용</p>
+  <!-- ================= TAB 1: SAMSUNG-STYLE CLEAN RESUME ================= -->
+  <section class="panel" id="panel-resume">
+    <div class="doc-head">
+      <img class="photo" src="profile.jpg" alt="노혜지 증명사진" />
+      <div class="doc-title-area">
+        <p class="doc-kicker">RESUME</p>
+        <h1 class="doc-name">노혜지</h1>
+        <div class="doc-meta">
+          <span>1987.07.03 (만 39세)</span>
+          <span>📞 010-2445-****</span>
+          <span>✉️ znqm@naver.com</span>
+          <span>📍 부산 기장군 기장읍 한신아파트</span>
+        </div>
       </div>
     </div>
-    <p class="hero-desc">
+
+    <div class="sec-title">학력</div>
+    <table class="tbl">
+      <tr>
+        <td class="date-col">2009.02 ~ 2013.02</td>
+        <td><b>동아대학교</b> 국어국문학과 <span class="sub">졸업 · 학사</span></td>
+      </tr>
+      <tr>
+        <td class="date-col">2017.02</td>
+        <td><b>국가평생교육진흥원</b> 아동학 전공 <span class="sub">문학사 취득</span></td>
+      </tr>
+    </table>
+
+    <div class="sec-title">경력 사항</div>
+    <table class="tbl">
+      <tr>
+        <td class="date-col">2026.01 ~ 2026.08<span class="sub">8개월</span></td>
+        <td>
+          <b>기장군선거관리위원회</b> · 사무보조 (계약직 · 계약만료)
+          <ul>
+            <li>전화 응대 및 선거 관련 민원 접수</li>
+            <li>급여·수당 엑셀 정산 및 지원단 행정 보조</li>
+            <li>선거법 위반 제보 취합 및 SNS 단속 지원</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="date-col">2020.07 ~ 2026.01<span class="sub">5년 7개월</span></td>
+        <td>
+          <b>호텔오월로</b> · 프론트 · 고객응대
+          <ul>
+            <li>예약사이트 관리·체크인/아웃·결제 및 고객 응대</li>
+            <li>무인시스템·객실 PC·시설 및 주차·차량 관리</li>
+            <li>청소인력 관리, 객실 점검 및 야간 홀·비품 관리</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="date-col">2013.03 ~ 2020.06<span class="sub">7년 4개월</span></td>
+        <td>
+          <b>부곡종로엠스쿨학원</b> · 학원 데스크 · 원무행정
+          <ul>
+            <li>전화·학부모·학생 상담 응대 및 수강료 수납·출결 관리</li>
+            <li>교재·비품 관리 및 학원 행사·SNS 홍보 등 원무행정 전반</li>
+            <li>초등 저학년·중등 암기과목 지도 및 고등 자습 감독</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="date-col">2011.03 ~ 2011.05<span class="sub">3개월</span></td>
+        <td>
+          <b>21센츄리시티관리사무소</b> · 사원 · 안내데스크
+          <ul>
+            <li>관리비 부과·고지서 발행·배부 및 전출자 중간정산</li>
+            <li>내용증명 배부 등 단지 행정·전산 업무 및 민원 응대</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+
+    <div class="sec-title">자격 · 면허 <small>항목을 누르면 상세 정보를 볼 수 있습니다</small></div>
+    <table class="tbl" id="certList">
+      <tr>
+        <td class="date-col">2009.03</td>
+        <td><button class="cert-btn" type="button" data-title="운전면허 1종 보통" data-date="2009.03.23 취득" data-org="부산광역시경찰청" data-no="자차 보유 · 무사고 무위반">운전면허 1종 보통 (자차 보유)</button></td>
+        <td style="text-align:right"><span class="cert-hint">확인 ›</span></td>
+      </tr>
+      <tr>
+        <td class="date-col">2026.10</td>
+        <td><button class="cert-btn" type="button" data-title="컴퓨터활용능력 2급" data-date="2026.10.27 취득" data-org="대한상공회의소" data-no="26-K9-078341">컴퓨터활용능력 2급</button></td>
+        <td style="text-align:right"><span class="cert-hint">확인 ›</span></td>
+      </tr>
+      <tr>
+        <td class="date-col">2026.11</td>
+        <td><button class="cert-btn" type="button" data-title="ITQ OA 마스터" data-date="2026.11.09 취득" data-org="한국생산성본부(KPC)" data-no="아래한글 · 엑셀 · 파워포인트 A등급">ITQ OA 마스터</button></td>
+        <td style="text-align:right"><span class="cert-hint">확인 ›</span></td>
+      </tr>
+      <tr>
+        <td class="date-col">2026.12 예정</td>
+        <td><button class="cert-btn" type="button" data-title="전산회계 2급" data-date="2026.12.24 발표 예정" data-org="한국세무사회" data-no="제129회 응시 완료">전산회계 2급 (12/24 발표 예정)</button></td>
+        <td style="text-align:right"><span class="cert-hint">확인 ›</span></td>
+      </tr>
+      <tr>
+        <td class="date-col">2017.02</td>
+        <td><button class="cert-btn" type="button" data-title="보육교사 2급" data-date="2017.02.22 취득" data-org="한국보육진흥원" data-no="17-2-23755">보육교사 2급</button></td>
+        <td style="text-align:right"><span class="cert-hint">확인 ›</span></td>
+      </tr>
+      <tr>
+        <td class="date-col">2015.09</td>
+        <td><button class="cert-btn" type="button" data-title="PC정비사 2급" data-date="2015.09.15 취득" data-org="한국정보통신자격협회(ICQA)" data-no="PC2027260">PC정비사 2급</button></td>
+        <td style="text-align:right"><span class="cert-hint">확인 ›</span></td>
+      </tr>
+      <tr>
+        <td class="date-col">2015.06</td>
+        <td><button class="cert-btn" type="button" data-title="사진기능사" data-date="2015.06.26 취득" data-org="한국산업인력공단" data-no="15402041391E">사진기능사</button></td>
+        <td style="text-align:right"><span class="cert-hint">확인 ›</span></td>
+      </tr>
+      <tr>
+        <td class="date-col">1999.11</td>
+        <td><button class="cert-btn" type="button" data-title="워드프로세서 3급" data-date="1999.11.25 취득" data-org="대한상공회의소" data-no="99-I3-028752">워드프로세서 3급</button></td>
+        <td style="text-align:right"><span class="cert-hint">확인 ›</span></td>
+      </tr>
+    </table>
+
+    <div class="sec-title">자기소개</div>
+    <div class="intro-box">
       맡은 역할 안에서 함께 일하는 사람들에게 도움이 되는 동료를 지향합니다.
       지시와 절차는 메모해 다시 확인하고, 예상치 못한 상황에서도 차분히 대안을 찾아 혼선을 줄여 왔습니다.
-      업무에 필요한 역량은 PC정비사·컴활부터 생성형 AI 웹앱 기획까지 직접 익혀 현장에 적용하며, 한 자리에서 오래 신뢰받는 직원으로 함께하고자 합니다.
-    </p>
-    <div class="contact-line">
-      <span>📍 부산 기장읍 한신아파트</span>
-      <span>📞 010-2445-****</span>
-      <a href="mailto:znqm@naver.com">✉️ znqm@naver.com</a>
-      <a href="https://blog.naver.com/znqm" target="_blank" rel="noopener">📝 블로그 ↗</a>
-      <span>📷 @hyeji.no</span>
+      업무에 필요한 역량은 PC정비사·컴활부터 생성형 AI 활용까지 직접 익혀 현장에 적용하며, 한 자리에서 오래 신뢰받는 직원으로 함께하고자 합니다.
     </div>
-  </header>
 
-  <!-- AI APPS -->
-  <section id="apps">
-    <div class="sec-head">
-      <h2>직접 기획·제작한 AI 웹앱</h2>
-      <p>항목을 누르면 실제 사이트가 바로 열립니다</p>
+    <button class="port-cta" type="button" id="goPortfolioBtn">
+      <div>
+        <b>AI 포트폴리오 보기</b>
+        <span>직접 기획·제작한 웹앱, AI 이미지·사운드 결과물 모음</span>
+      </div>
+      <span class="go">열기 →</span>
+    </button>
+  </section>
+
+  <!-- ================= TAB 2: AI PORTFOLIO ================= -->
+  <section class="panel" id="panel-portfolio" hidden>
+    <div class="port-head">
+      <h1>AI 포트폴리오</h1>
+      <p>직접 기획하고 AI를 활용해 제작한 웹사이트·웹앱과 미디어 작업물입니다.</p>
     </div>
-    <div class="list-group">
-      <a class="app-row" href="https://hyeji800-rgb.github.io/accounting-quiz/" target="_blank" rel="noopener">
-        <div class="app-left">
-          <div class="app-ico">📊</div>
-          <div class="app-info">
+
+    <div class="cat-title">💻 웹사이트 · 실무 웹앱</div>
+    <div class="list-line">
+      <a class="work-row" href="https://hyeji800-rgb.github.io/accounting-quiz/" target="_blank" rel="noopener">
+        <div class="work-left">
+          <div class="work-ico">📊</div>
+          <div class="work-info">
             <b>전산회계 1급 실전 웹앱</b>
             <span>101~129회 기출 · 결산 · 장부조회 · 3줄 분개 해설</span>
           </div>
         </div>
-        <span class="row-arrow">열기 ↗</span>
+        <span class="work-go">사이트 열기 ↗</span>
       </a>
 
-      <a class="app-row" href="https://hyeji800-rgb.github.io/tax2-quiz/" target="_blank" rel="noopener">
-        <div class="app-left">
-          <div class="app-ico">🧾</div>
-          <div class="app-info">
+      <a class="work-row" href="https://hyeji800-rgb.github.io/tax2-quiz/" target="_blank" rel="noopener">
+        <div class="work-left">
+          <div class="work-ico">🧾</div>
+          <div class="work-info">
             <b>전산세무 2급 학습 웹앱</b>
             <span>113~128회 필기·실기 558문항 · 실무 화면 206장</span>
           </div>
         </div>
-        <span class="row-arrow">열기 ↗</span>
+        <span class="work-go">사이트 열기 ↗</span>
       </a>
 
-      <a class="app-row" href="https://hyeji800-rgb.github.io/kapp-pet-quiz/" target="_blank" rel="noopener">
-        <div class="app-left">
-          <div class="app-ico">✂️</div>
-          <div class="app-info">
+      <a class="work-row" href="https://hyeji800-rgb.github.io/kapp-pet-quiz/" target="_blank" rel="noopener">
+        <div class="work-left">
+          <div class="work-ico">✂️</div>
+          <div class="work-info">
             <b>애견미용사 필기 학습앱</b>
             <span>교재 01~13단원 원문·도해 · 예상문제 102제</span>
           </div>
         </div>
-        <span class="row-arrow">열기 ↗</span>
+        <span class="work-go">사이트 열기 ↗</span>
       </a>
     </div>
-  </section>
 
-  <!-- CAREER -->
-  <section id="career">
-    <div class="sec-head">
-      <h2>실무 경력</h2>
-      <p>2011.03 ~ 2026.08</p>
+    <div class="cat-title">🎨 AI 디자인 · 이미지</div>
+    <div class="slot-row">
+      <div><b>AI 이미지 · 디자인 작업물</b> · 추가하시는 대로 갤러리로 바로 올라갑니다.</div>
     </div>
-    <div class="list-group">
-      <div class="career-row">
-        <div class="career-top"><b>기장군선거관리위원회</b><span>2026.01 ~ 2026.08 · 8개월</span></div>
-        <div class="career-role">사무보조 (계약직 · 계약만료)</div>
-        <ul>
-          <li>전화 응대 및 선거 관련 민원 접수</li>
-          <li>급여·수당 엑셀 정산 및 지원단 행정 보조</li>
-          <li>선거법 위반 제보 취합 및 SNS 단속 지원</li>
-        </ul>
-      </div>
 
-      <div class="career-row">
-        <div class="career-top"><b>호텔오월로</b><span>2020.07 ~ 2026.01 · 5년 7개월</span></div>
-        <div class="career-role">프론트 · 고객응대</div>
-        <ul>
-          <li>예약사이트 관리·체크인/아웃·결제 및 고객 응대</li>
-          <li>무인시스템·객실 PC·시설 및 주차·차량 관리</li>
-          <li>청소인력 관리, 객실 점검 및 야간 홀·비품 관리</li>
-        </ul>
-      </div>
-
-      <div class="career-row">
-        <div class="career-top"><b>부곡종로엠스쿨학원</b><span>2013.03 ~ 2020.06 · 7년 4개월</span></div>
-        <div class="career-role">학원 데스크 · 원무행정</div>
-        <ul>
-          <li>전화·학부모·학생 상담 응대 및 수강료 수납·출결 관리</li>
-          <li>교재·비품 관리 및 학원 행사·SNS 홍보 등 원무행정 전반</li>
-          <li>초등 저학년·중등 암기과목 지도 및 고등 자습 감독</li>
-        </ul>
-      </div>
-
-      <div class="career-row">
-        <div class="career-top"><b>21센츄리시티관리사무소</b><span>2011.03 ~ 2011.05 · 3개월</span></div>
-        <div class="career-role">사원 · 안내데스크</div>
-        <ul>
-          <li>관리비 부과·고지서 발행·배부 및 전출자 중간정산</li>
-          <li>내용증명 배부 등 단지 행정·전산 업무</li>
-          <li>방문·전화 민원 응대</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- CERTS -->
-  <section id="certs">
-    <div class="sec-head">
-      <h2>학력 · 보유 자격증</h2>
-      <p>자격증을 누르면 취득 정보·발급처 확인 창이 열립니다</p>
-    </div>
-    <div class="edu-bar">
-      <b>학력</b> · 동아대학교 국어국문학과 (2013.02) · 국가평생교육진흥원 아동학 학사 (2017.02)
-    </div>
-    <div class="list-group" id="certList">
-      <button class="cert-row" type="button" data-title="운전면허 1종 보통" data-date="2009.03.23 취득" data-org="부산광역시경찰청" data-no="자차 보유 · 무사고 무위반">
-        <span class="cert-main"><b>🚗 운전면허 1종 보통</b><span>2009 취득 · 자차 보유</span></span>
-        <span class="cert-tag">확인 ›</span>
-      </button>
-      <button class="cert-row" type="button" data-title="컴퓨터활용능력 2급" data-date="2026.10.27 취득" data-org="대한상공회의소" data-no="26-K9-078341 (정부24 확인)">
-        <span class="cert-main"><b>📊 컴퓨터활용능력 2급</b><span>2026.10 · 대한상공회의소</span></span>
-        <span class="cert-tag">확인 ›</span>
-      </button>
-      <button class="cert-row" type="button" data-title="ITQ OA 마스터" data-date="2026.11.09 취득" data-org="한국생산성본부(KPC)" data-no="아래한글 · 엑셀 · 파워포인트 A등급">
-        <span class="cert-main"><b>💻 ITQ OA 마스터</b><span>2026.11 · 한국생산성본부</span></span>
-        <span class="cert-tag">확인 ›</span>
-      </button>
-      <button class="cert-row" type="button" data-title="전산회계 2급" data-date="2026.12.24 발표 예정" data-org="한국세무사회" data-no="제129회 응시 완료">
-        <span class="cert-main"><b>🧾 전산회계 2급</b><span>2026.12.24 발표 예정</span></span>
-        <span class="cert-tag">확인 ›</span>
-      </button>
-      <button class="cert-row" type="button" data-title="보육교사 2급" data-date="2017.02.22 취득" data-org="한국보육진흥원" data-no="17-2-23755">
-        <span class="cert-main"><b>🧸 보육교사 2급</b><span>2017.02 · 한국보육진흥원</span></span>
-        <span class="cert-tag">확인 ›</span>
-      </button>
-      <button class="cert-row" type="button" data-title="PC정비사 2급" data-date="2015.09.15 취득" data-org="한국정보통신자격협회(ICQA)" data-no="PC2027260">
-        <span class="cert-main"><b>🔧 PC정비사 2급</b><span>2015.09 · ICQA</span></span>
-        <span class="cert-tag">확인 ›</span>
-      </button>
-      <button class="cert-row" type="button" data-title="사진기능사" data-date="2015.06.26 취득" data-org="한국산업인력공단" data-no="15402041391E">
-        <span class="cert-main"><b>📷 사진기능사</b><span>2015.06 · 산업인력공단</span></span>
-        <span class="cert-tag">확인 ›</span>
-      </button>
-      <button class="cert-row" type="button" data-title="워드프로세서 3급" data-date="1999.11.25 취득" data-org="대한상공회의소" data-no="99-I3-028752">
-        <span class="cert-main"><b>⌨️ 워드프로세서 3급</b><span>1999.11 · 대한상공회의소</span></span>
-        <span class="cert-tag">확인 ›</span>
-      </button>
+    <div class="cat-title">🎵 AI 사운드 · 음악</div>
+    <div class="slot-row">
+      <div><b>Suno AI 음악 작업물</b> · 완성된 MP3를 올리면 바로 재생 플레이어로 연결됩니다.</div>
     </div>
   </section>
 
   <footer>
     <span>© 2026 노혜지</span>
-    <span>부산광역시 기장군 · znqm@naver.com</span>
+    <span>znqm@naver.com · blog.naver.com/znqm</span>
   </footer>
 </main>
 
@@ -401,10 +430,26 @@
 </div>
 
 <script>
+// Tabs
+const tabs = document.querySelectorAll('.nav-tab');
+const panels = {
+  resume: document.getElementById('panel-resume'),
+  portfolio: document.getElementById('panel-portfolio')
+};
+function openTab(name) {
+  tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false'));
+  Object.keys(panels).forEach(k => { panels[k].hidden = (k !== name); });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+tabs.forEach(t => t.addEventListener('click', () => openTab(t.dataset.tab)));
+document.getElementById('goPortfolioBtn').addEventListener('click', () => openTab('portfolio'));
+
 // Cert Modal
 const modal = document.getElementById('certModal');
 document.getElementById('certList').addEventListener('click', (e) => {
-  const btn = e.target.closest('.cert-row');
+  const row = e.target.closest('tr');
+  if (!row) return;
+  const btn = row.querySelector('.cert-btn');
   if (!btn) return;
   document.getElementById('mTitle').textContent = btn.dataset.title;
   document.getElementById('mDate').textContent = btn.dataset.date;
@@ -414,52 +459,6 @@ document.getElementById('certList').addEventListener('click', (e) => {
 });
 document.getElementById('mClose').addEventListener('click', () => modal.classList.remove('open'));
 modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-
-// Gentle BGM
-let audioCtx = null, bgmTimer = null, isPlaying = false, step = 0;
-const CHORDS = [
-  [261.63, 329.63, 392.00, 493.88],
-  [220.00, 261.63, 329.63, 392.00],
-  [174.61, 220.00, 261.63, 349.23],
-  [196.00, 246.94, 293.66, 392.00]
-];
-function playChord() {
-  if (!audioCtx || !isPlaying) return;
-  const now = audioCtx.currentTime;
-  const chord = CHORDS[step % CHORDS.length];
-  step++;
-  chord.forEach(freq => {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.03, now + 0.35);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start(now); osc.stop(now + 2.4);
-  });
-}
-document.getElementById('bgmBtn').addEventListener('click', () => {
-  const btn = document.getElementById('bgmBtn');
-  const label = document.getElementById('bgmLabel');
-  if (!isPlaying) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!audioCtx) audioCtx = new AC();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    isPlaying = true;
-    playChord();
-    bgmTimer = setInterval(playChord, 2400);
-    btn.classList.add('playing');
-    label.textContent = 'BGM 재생중';
-  } else {
-    isPlaying = false;
-    clearInterval(bgmTimer);
-    btn.classList.remove('playing');
-    label.textContent = 'BGM 켜기';
-  }
-});
 </script>
 </body>
 </html>
