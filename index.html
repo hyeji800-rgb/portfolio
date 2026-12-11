@@ -184,10 +184,11 @@
   .work-row:hover { background: var(--surface); }
   .work-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .work-ico {
-    width: 36px; height: 36px; flex-shrink: 0; border-radius: 8px;
-    background: var(--samsung-soft); color: var(--samsung);
-    display: grid; place-items: center; font-size: 17px;
+    width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px;
+    background: var(--samsung-soft); border: 1px solid var(--border);
+    overflow: hidden; display: grid; place-items: center;
   }
+  .work-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .work-info b { display: block; font-size: 14px; font-weight: 700; }
   .work-info span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 1px; }
   .work-go { font-size: 12px; font-weight: 700; color: var(--samsung); white-space: nowrap; }
@@ -397,7 +398,7 @@
     <div class="list-line">
       <a class="work-row" href="https://hyeji800-rgb.github.io/accounting-quiz/" target="_blank" rel="noopener">
         <div class="work-left">
-          <div class="work-ico">📊</div>
+          <div class="work-ico"><img src="icon-acc1.png" alt="전산회계 1급 로고" /></div>
           <div class="work-info">
             <b>전산회계 1급 실전 웹앱</b>
             <span>101~129회 기출 · 결산 · 장부조회 · 3줄 분개 해설</span>
@@ -408,7 +409,7 @@
 
       <a class="work-row" href="https://hyeji800-rgb.github.io/tax2-quiz/" target="_blank" rel="noopener">
         <div class="work-left">
-          <div class="work-ico">🧾</div>
+          <div class="work-ico"><img src="icon-tax2.png" alt="전산세무 2급 로고" /></div>
           <div class="work-info">
             <b>전산세무 2급 학습 웹앱</b>
             <span>113~128회 필기·실기 558문항 · 실무 화면 206장</span>
@@ -419,7 +420,7 @@
 
       <a class="work-row" href="https://hyeji800-rgb.github.io/kapp-pet-quiz/" target="_blank" rel="noopener">
         <div class="work-left">
-          <div class="work-ico">✂️</div>
+          <div class="work-ico"><img src="icon-pet.jpg" alt="애견미용사 교재 표지" /></div>
           <div class="work-info">
             <b>애견미용사 필기 학습앱</b>
             <span>교재 01~13단원 원문·도해 · 예상문제 102제</span>
@@ -430,13 +431,26 @@
     </div>
 
     <div class="cat-title">🎨 AI 디자인 · 이미지</div>
-    <div class="slot-row">
-      <div><b>AI 이미지 · 디자인 작업물</b> · 추가하시는 대로 갤러리로 바로 올라갑니다.</div>
+    <div class="slot-row" style="flex-direction:column;align-items:stretch;gap:10px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <span><b>AI 이미지 · 디자인 작업물</b> · 내 폰에서 바로 미리보기 (공식 반영은 채팅으로 보내 주세요)</span>
+        <label style="cursor:pointer;padding:5px 11px;border-radius:6px;background:#fff;border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--samsung)">
+          + 이미지 넣기 <input type="file" id="imgUpload" accept="image/*" multiple hidden />
+        </label>
+      </div>
+      <div id="imgPreview" style="display:flex;gap:8px;flex-wrap:wrap"></div>
     </div>
 
     <div class="cat-title">🎵 AI 사운드 · 음악</div>
-    <div class="slot-row">
-      <div><b>Suno AI 음악 작업물</b> · 완성된 MP3를 올리면 바로 재생 플레이어로 연결됩니다.</div>
+    <div class="slot-row" style="flex-direction:column;align-items:stretch;gap:10px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <span><b>Suno AI 음악 작업물</b> · 만든 MP3 파일을 선택해 바로 들어볼 수 있어요</span>
+        <label style="cursor:pointer;padding:5px 11px;border-radius:6px;background:#fff;border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--samsung)">
+          + MP3 선택 <input type="file" id="audioUpload" accept="audio/*" hidden />
+        </label>
+      </div>
+      <div id="audioMeta" style="font-size:12px;color:var(--ink-2);display:none"></div>
+      <audio id="audioPlayer" controls style="width:100%;display:none"></audio>
     </div>
   </section>
 
@@ -491,6 +505,30 @@ document.getElementById('certList').addEventListener('click', (e) => {
 });
 document.getElementById('mClose').addEventListener('click', () => modal.classList.remove('open'));
 modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+// Audio & Image Local Previewers
+document.getElementById('audioUpload').addEventListener('change', (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const player = document.getElementById('audioPlayer');
+  const meta = document.getElementById('audioMeta');
+  player.src = URL.createObjectURL(file);
+  player.style.display = 'block';
+  meta.textContent = '🎵 ' + file.name;
+  meta.style.display = 'block';
+  player.play().catch(() => {});
+});
+
+document.getElementById('imgUpload').addEventListener('change', (e) => {
+  const box = document.getElementById('imgPreview');
+  Array.from(e.target.files || []).forEach(file => {
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(file);
+    img.alt = file.name;
+    img.style.cssText = 'width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--border)';
+    box.appendChild(img);
+  });
+});
 </script>
 </body>
 </html>
