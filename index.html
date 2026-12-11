@@ -240,9 +240,22 @@
   .profile-row dd a { border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
   .profile-row dd a:hover { color: var(--accent); border-bottom-color: var(--accent); }
   .profile-row .sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+  .profile-stats {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    margin: auto 0 0; padding-top: 18px;
+  }
+  .profile-stats div {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 11px 10px 10px; text-align: center;
+  }
+  .profile-stats strong {
+    display: block; font-family: var(--font-serif); font-size: 1.12rem; font-weight: 600;
+    letter-spacing: -.02em; color: var(--accent-ink); line-height: 1.2;
+  }
+  .profile-stats span { display: block; margin-top: 4px; font-size: 10.5px; color: var(--muted); line-height: 1.35; }
   .profile-note {
-    margin-top: auto; padding-top: 14px;
-    font-size: 12px; color: var(--muted); line-height: 1.6;
+    padding-top: 12px; margin: 0;
+    font-size: 11.5px; color: var(--muted); line-height: 1.6;
   }
 
   /* ---------- sections ---------- */
@@ -354,14 +367,14 @@
   .job:hover { border-color: var(--line-strong); transform: translateX(2px); }
   .job-when { font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: .02em; line-height: 1.6; padding-top: 4px; }
   .job-when .dur { display: block; font-weight: 500; font-size: 11.5px; color: color-mix(in srgb, var(--muted) 75%, transparent); margin-top: 2px; }
-  .job-body h3 { font-size: 1.06rem; font-weight: 700; margin: 0 0 3px; letter-spacing: -.02em; }
-  .job-body .role { font-size: 13px; color: var(--accent); font-weight: 600; margin: 0 0 9px; }
-  .job-body p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.72; }
-  .job-body .bullets { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-  .job-body .bullets li {
-    font-size: 12px; color: var(--ink-soft); background: var(--card-soft);
-    border: 1px solid var(--line); border-radius: 7px; padding: 4px 9px; line-height: 1.4;
+  .job-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 7px; }
+  .job-body h3 { font-size: 1.08rem; font-weight: 700; margin: 0; letter-spacing: -.02em; }
+  .job-body .role {
+    font-size: 11.5px; color: var(--accent-ink); font-weight: 700; letter-spacing: .01em;
+    background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
+    padding: 3px 9px; border-radius: 999px; line-height: 1.4; white-space: nowrap;
   }
+  .job-body p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.72; max-width: 68ch; }
   .job.is-current { border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
 
   /* education & certs */
@@ -418,6 +431,7 @@
     .strength { padding: 20px 18px; }
     .job { grid-template-columns: 1fr; gap: 8px; padding: 20px 18px; }
     .job-when { display: flex; gap: 8px; padding-top: 0; }
+    .job-head { gap: 6px 10px; margin-bottom: 6px; }
     .job-when .dur { margin-top: 0; }
     .cert-list { grid-template-columns: 1fr; }
     .profile-row { grid-template-columns: 66px minmax(0, 1fr); gap: 8px; }
@@ -476,9 +490,13 @@
     .job { padding: 9pt 12pt; grid-template-columns: 96pt minmax(0,1fr); gap: 10pt; break-inside: avoid; }
     .job-when { font-size: 8.6pt; }
     .job-body h3 { font-size: 9.8pt; }
-    .job-body .role { font-size: 8.6pt; margin-bottom: 3pt; }
+    .job-body .role { font-size: 8pt; padding: 1.5pt 6pt; }
+    .job-head { margin-bottom: 3pt; }
     .job-body p { font-size: 8.6pt; line-height: 1.5; }
-    .job-body .bullets li { font-size: 8pt; padding: 2pt 5pt; }
+    .profile-stats { padding-top: 8pt; gap: 4pt; }
+    .profile-stats div { padding: 5pt 4pt; }
+    .profile-stats strong { font-size: 9.6pt; }
+    .profile-stats span { font-size: 7pt; margin-top: 1pt; }
     .edu-grid { grid-template-columns: 1fr 1.35fr; gap: 7pt; }
     .edu-card, .certs { padding: 10pt 12pt; }
     .edu-card h3, .certs h3 { font-size: 9.8pt; }
@@ -533,15 +551,15 @@
         <div class="hero-actions">
           <a class="btn primary" href="mailto:znqm@naver.com">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
-            이메일 보내기
+            이메일
           </a>
           <a class="btn" href="https://blog.naver.com/znqm" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M7.5 15V9l4 6V9M15.5 9v6"/></svg>
-            네이버 블로그
+            블로그
           </a>
           <a class="btn" href="https://www.instagram.com/hyeji.no" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg>
-            인스타그램
+            인스타
           </a>
           <button class="btn" type="button" id="printBtn2">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
@@ -578,7 +596,12 @@
             <dd><a href="https://www.instagram.com/hyeji.no" target="_blank" rel="noopener">@hyeji.no</a></dd>
           </div>
         </dl>
-        <p class="profile-note">이 페이지는 인쇄와 PDF 저장에 맞춰 정리되어 있습니다. 우측 상단의 <strong>인쇄 / PDF</strong> 버튼을 눌러 주세요.</p>
+        <div class="profile-stats">
+          <div><strong>6년+</strong><span>사무·행정·서비스 경력</span></div>
+          <div><strong>8종</strong><span>보유 자격증</span></div>
+          <div><strong>3개</strong><span>직접 만든 학습 웹앱</span></div>
+        </div>
+        <p class="profile-note">인쇄와 PDF 저장에 맞춰 정리되어 있습니다. 상단의 <strong>인쇄 / PDF</strong> 버튼을 눌러 주세요.</p>
       </aside>
     </div>
   </section>
@@ -689,40 +712,22 @@
       <li class="card job is-current reveal">
         <div class="job-when">2026.01 — 2026.08<span class="dur">8개월</span></div>
         <div class="job-body">
-          <h3>기장군선거관리위원회</h3>
-          <p class="role">사무보조</p>
-          <p>급여·수당 엑셀 정산 및 행정 보조</p>
-          <ul class="bullets">
-            <li>급여·수당 엑셀 정산</li>
-            <li>기관 행정 업무 보조</li>
-          </ul>
+          <div class="job-head"><h3>기장군선거관리위원회</h3><span class="role">사무보조</span></div>
+          <p>급여·수당 엑셀 정산 및 행정 보조. 급여와 각종 수당을 엑셀로 정리하고, 기관 행정 업무를 함께 맡았습니다.</p>
         </div>
       </li>
       <li class="card job reveal">
         <div class="job-when">2020.07 — 2026.01<span class="dur">5년 7개월</span></div>
         <div class="job-body">
-          <h3>호텔오월로</h3>
-          <p class="role">프론트 · 고객응대</p>
-          <p>예약사이트 관리 및 예약접수, 무인시스템 관리, 체크인·체크아웃·결제, 고객 응대 및 시설·인력 관리</p>
-          <ul class="bullets">
-            <li>예약사이트·예약접수</li>
-            <li>무인시스템 운영</li>
-            <li>체크인·체크아웃·결제</li>
-            <li>시설·인력 관리</li>
-          </ul>
+          <div class="job-head"><h3>호텔오월로</h3><span class="role">프론트 · 고객응대</span></div>
+          <p>예약사이트 관리 및 예약접수, 무인시스템 운영, 체크인·체크아웃과 결제, 고객 응대 및 시설·인력 관리까지 프론트 운영 전반을 맡았습니다.</p>
         </div>
       </li>
       <li class="card job reveal">
         <div class="job-when">2011.03 — 2011.05<span class="dur">3개월</span></div>
         <div class="job-body">
-          <h3>21센츄리시티관리사무소</h3>
-          <p class="role">사원 · 안내데스크</p>
-          <p>관리비 부과·고지서 발행, 전출자 중간정산, 민원응대 및 전산업무</p>
-          <ul class="bullets">
-            <li>관리비 부과·고지서</li>
-            <li>전출자 중간정산</li>
-            <li>민원응대·전산업무</li>
-          </ul>
+          <div class="job-head"><h3>21센츄리시티관리사무소</h3><span class="role">사원 · 안내데스크</span></div>
+          <p>관리비 부과와 고지서 발행, 전출자 중간정산, 민원응대 및 전산업무를 맡았습니다.</p>
         </div>
       </li>
     </ol>
