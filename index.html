@@ -392,6 +392,17 @@
     font-size: 13.5px; font-weight: 500; color: var(--ink-soft);
   }
   .cert-list li span { font-size: 11.5px; color: var(--muted); font-weight: 500; white-space: nowrap; letter-spacing: .01em; }
+  .training { grid-column: 1 / -1; padding: 24px; }
+  .training h3 { font-family: var(--font-serif); font-size: 1.14rem; margin: 0 0 12px; font-weight: 600; }
+  .train-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .train-list li {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 8px 0; border-bottom: 1px dashed var(--line);
+  }
+  .train-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .train-list strong { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
+  .train-list span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .train-list em { font-style: normal; font-size: 11.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
 
   /* footer */
   footer { margin-top: 54px; border-top: 1px solid var(--line); padding: 26px 0 40px; }
@@ -505,6 +516,27 @@
     .foot-links { font-size: 8.6pt; gap: 10pt; }
     .app, .strength, .skills-card, .edu-card, .certs, .job { page-break-inside: avoid; }
     a[href^="http"] { color: inherit; }
+
+    /* keep the desktop grid in print (the narrow print viewport would otherwise trigger the mobile rules) */
+    .hero-grid { grid-template-columns: 1.35fr 1fr !important; }
+    .strengths { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .showcase { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .app:nth-child(3) { grid-column: auto !important; }
+    .job { grid-template-columns: 100pt minmax(0, 1fr) !important; }
+    .job-when { display: block; }
+    .job-when .dur { margin-top: 1pt; }
+    .edu-grid { grid-template-columns: 1fr 1.35fr !important; }
+    .training { grid-column: 1 / -1 !important; padding: 10pt 12pt; }
+    .training h3 { font-size: 9.8pt; margin-bottom: 5pt; }
+    .train-list li { padding: 4pt 0; }
+    .train-list strong { font-size: 8.8pt; }
+    .train-list span { font-size: 7.6pt; margin-top: 0.5pt; }
+    .train-list em { font-size: 8pt; }
+
+    /* no orphan headings at the bottom of a page */
+    .sec-head { break-after: avoid-page; page-break-after: avoid; }
+    .sec-head + * { break-before: avoid-page; page-break-before: avoid; }
+    #education { break-inside: avoid-page; page-break-inside: avoid; }
   }
 </style>
 </head>
@@ -540,8 +572,8 @@
       <div class="hero-main">
         <p class="eyebrow">이력서 · 포트폴리오</p>
         <h1 id="hero-name">노혜지<span class="h1-sub">Noh Hyeji</span></h1>
-        <p class="tagline">회계·행정 실무 <strong>6년</strong>에<br>AI·콘텐츠 감각을 더한 멀티 실무자</p>
-        <p class="blurb">호텔 프론트에서 예약·결제·시설까지 총괄하고, 공공기관에서 급여·수당을 엑셀로 정산했습니다. 지금은 AI 도구로 문서와 학습 웹앱을 직접 만들어 일에 쓰고 있습니다.</p>
+        <p class="tagline">행정·회계 실무 <strong>9년</strong>에<br>AI·콘텐츠 감각을 더한 멀티 실무자</p>
+        <p class="blurb">학원 원무행정과 호텔 프론트에서 수납·예약·시설을 맡았고, 공공기관에서 급여·수당을 엑셀로 정산했습니다. 지금은 AI 도구로 문서와 학습 웹앱을 직접 만들어 일에 쓰고 있습니다.</p>
         <ul class="tags" aria-label="키워드">
           <li>#사무·행정·경리</li>
           <li>#전산회계</li>
@@ -597,7 +629,7 @@
           </div>
         </dl>
         <div class="profile-stats">
-          <div><strong>6년+</strong><span>사무·행정·서비스 경력</span></div>
+          <div><strong>9년+</strong><span>사무·행정·서비스 경력</span></div>
           <div><strong>8종</strong><span>보유 자격증</span></div>
           <div><strong>3개</strong><span>직접 만든 학습 웹앱</span></div>
         </div>
@@ -616,7 +648,7 @@
       <article class="card strength reveal">
         <div class="strength-top">
           <span class="strength-no">01</span>
-          <span class="strength-badge">5년 7개월</span>
+          <span class="strength-badge">5년 6개월</span>
         </div>
         <h3>호텔 프론트·결제·예약사이트·시설 총괄 운영</h3>
         <p>예약사이트 관리와 예약 접수, 무인시스템 운영, 체크인·체크아웃과 결제, 고객 응대는 물론 시설과 인력 관리까지 프론트 운영 전반을 맡았습니다.</p>
@@ -717,10 +749,17 @@
         </div>
       </li>
       <li class="card job reveal">
-        <div class="job-when">2020.07 — 2026.01<span class="dur">5년 7개월</span></div>
+        <div class="job-when">2020.07 — 2026.01<span class="dur">5년 6개월</span></div>
         <div class="job-body">
           <div class="job-head"><h3>호텔오월로</h3><span class="role">프론트 · 고객응대</span></div>
           <p>예약사이트 관리 및 예약접수, 무인시스템 운영, 체크인·체크아웃과 결제, 고객 응대 및 시설·인력 관리까지 프론트 운영 전반을 맡았습니다.</p>
+        </div>
+      </li>
+      <li class="card job reveal">
+        <div class="job-when">2016.01 — 2019.05<span class="dur">3년 5개월</span></div>
+        <div class="job-body">
+          <div class="job-head"><h3>부곡종로엠스쿨학원</h3><span class="role">학원 데스크 · 원무행정</span></div>
+          <p>수강료 수납 및 출결 관리, 학부모·학생 상담 응대, 교재·비품 관리 및 학원 행정 전반을 맡았습니다.</p>
         </div>
       </li>
       <li class="card job reveal">
@@ -756,6 +795,15 @@
           <li>보육교사 2급 <span>2017.03</span></li>
           <li>사진기능사 <span>2015.06</span></li>
           <li>워드프로세서 3급 <span>1999.11</span></li>
+        </ul>
+      </div>
+      <div class="card training reveal">
+        <h3>교육 이수</h3>
+        <ul class="train-list">
+          <li>
+            <div><strong>전산회계 1급 · FAT 1급 실무 과정 수료</strong><span>국민내일배움카드 직무교육</span></div>
+            <em>2026.12</em>
+          </li>
         </ul>
       </div>
     </div>
