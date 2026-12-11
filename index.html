@@ -1,666 +1,694 @@
-<!doctype html>
-<html lang="ko" data-theme="navy">
+<!DOCTYPE html>
+<html lang="ko" data-wide>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>노혜지 | 이력서 · 포트폴리오</title>
-<meta name="description" content="노혜지 이력서 및 포트폴리오 · 13년+ 실무 경력, 보유 자격, 직접 제작한 학습 웹앱">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>노혜지 · AI &amp; 실무 인터랙티브 포트폴리오</title>
 <style>
   :root {
-    --page-bg: #f1f5f9;
-    --sheet-bg: #ffffff;
-    --tint: #f8fafc;
-    --ink: #0f172a;
-    --ink-2: #334155;
-    --muted: #64748b;
-    --accent: #0f2744;
-    --accent-2: #1b3b63;
-    --line: #cbd5e1;
-    --line-soft: #e2e8f0;
-    --bar-bg: #0f2744;
-    --bar-border: #c9a24d;
-    --bar-ink: #ffffff;
-    --radius: 4px;
-    --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
-    --font-display: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    --bg: #07090f;
+    --surface: rgba(17, 24, 39, 0.72);
+    --surface-solid: #111827;
+    --border: rgba(148, 163, 184, 0.18);
+    --ink: #f8fafc;
+    --ink-2: #cbd5e1;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --violet: #a78bfa;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --grad: linear-gradient(135deg, #38bdf8 0%, #a78bfa 100%);
   }
-
-  /* Theme 2: White Minimal */
-  html[data-theme="minimal"] {
-    --page-bg: #ffffff;
-    --sheet-bg: #ffffff;
-    --tint: #f9fafb;
-    --ink: #111827;
-    --ink-2: #374151;
-    --muted: #6b7280;
-    --accent: #111827;
-    --accent-2: #2563eb;
-    --line: #e5e7eb;
-    --line-soft: #f3f4f6;
-    --bar-bg: rgba(255,255,255,0.92);
-    --bar-border: #e5e7eb;
-    --bar-ink: #111827;
-    --radius: 10px;
-    --shadow: none;
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   }
-
-  /* Theme 3: Monochrome Editorial */
-  html[data-theme="editorial"] {
-    --page-bg: #faf9f6;
-    --sheet-bg: #faf9f6;
-    --tint: #f3f1ec;
-    --ink: #141413;
-    --ink-2: #2e2d2a;
-    --muted: #73706a;
-    --accent: #141413;
-    --accent-2: #141413;
-    --line: #d6d3cb;
-    --line-soft: #e7e4dc;
-    --bar-bg: #141413;
-    --bar-border: #141413;
-    --bar-ink: #faf9f6;
-    --radius: 0px;
-    --shadow: none;
-    --font-display: 'Noto Serif KR', 'Pretendard', serif;
+  /* Animated ambient background */
+  .bg-fx {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    background:
+      radial-gradient(600px circle at 15% 20%, rgba(56, 189, 248, 0.14), transparent 60%),
+      radial-gradient(650px circle at 85% 80%, rgba(167, 139, 250, 0.15), transparent 60%);
   }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--page-bg);
-    color: var(--ink);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-    font-size: 14.5px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    transition: background .2s ease, color .2s ease;
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
-  a { color: inherit; text-decoration: none; }
-
-  /* Top Bar + Theme Switcher */
-  .bar {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    background: var(--bar-bg);
-    color: var(--bar-ink);
-    border-bottom: 2px solid var(--bar-border);
-    backdrop-filter: blur(10px);
+  /* Top HUD */
+  .hud-top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 18px;
+    background: rgba(7, 9, 15, 0.72);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
   }
-  .bar-inner {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 10px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
+  .brand {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 800; font-size: 14px; letter-spacing: -0.01em;
   }
-  .bar-left {
-    display: flex;
-    align-items: center;
-    gap: 18px;
+  .brand-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--grad); box-shadow: 0 0 12px var(--cyan);
   }
-  .bar-title {
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  .bar-nav {
-    display: flex;
-    gap: 14px;
-    font-size: 13px;
-    opacity: 0.78;
-  }
-  .bar-nav a:hover { opacity: 1; }
-
-  .bar-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .theme-sw {
-    display: inline-flex;
-    background: rgba(128,128,128,0.16);
-    padding: 3px;
-    border-radius: 7px;
-    gap: 2px;
-  }
-  .theme-sw button {
-    appearance: none;
-    border: none;
-    background: transparent;
-    color: inherit;
-    opacity: 0.72;
+  .hud-right { display: flex; align-items: center; gap: 8px; }
+  .bgm-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--ink); font-size: 12px; font-weight: 700; cursor: pointer;
     font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background .15s, opacity .15s;
   }
-  .theme-sw button.active {
-    background: #ffffff;
-    color: #111827;
-    opacity: 1;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.14);
+  .bgm-btn.playing {
+    border-color: rgba(56, 189, 248, 0.6);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
   }
-  .bar-btn {
-    appearance: none;
-    border: 1px solid currentColor;
-    opacity: 0.85;
-    background: transparent;
-    color: inherit;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 5px 11px;
-    border-radius: 5px;
-    cursor: pointer;
+  .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+  .eq span {
+    width: 2.5px; height: 4px; background: var(--cyan); border-radius: 2px;
+    transition: height 0.2s;
   }
-  .bar-btn:hover { opacity: 1; }
+  .bgm-btn.playing .eq span:nth-child(1) { animation: eq 0.7s infinite ease-in-out; }
+  .bgm-btn.playing .eq span:nth-child(2) { animation: eq 0.55s 0.15s infinite ease-in-out; }
+  .bgm-btn.playing .eq span:nth-child(3) { animation: eq 0.8s 0.3s infinite ease-in-out; }
+  @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 12px; } }
 
-  /* Main Sheet */
-  .sheet {
-    max-width: 880px;
-    margin: 28px auto 56px;
-    background: var(--sheet-bg);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    overflow: hidden;
+  .slide-num {
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    color: var(--cyan); font-weight: 700;
+    padding: 5px 10px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25);
   }
-  html[data-theme="minimal"] .sheet,
-  html[data-theme="editorial"] .sheet {
-    border: none;
-    margin-top: 12px;
+  /* Progress bar */
+  .progress-track {
+    position: fixed; top: 53px; left: 0; right: 0; height: 2px; z-index: 21;
+    background: rgba(255,255,255,0.06);
+  }
+  .progress-fill {
+    height: 100%; background: var(--grad); width: 16.66%;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .doc-head {
-    padding: 38px 40px 30px;
-    border-bottom: 2px solid var(--accent);
-    background: var(--sheet-bg);
+  /* Deck stage */
+  .deck {
+    position: relative; z-index: 5;
+    width: 100%; height: 100%;
+    padding: 64px 16px calc(76px + env(safe-area-inset-bottom));
+    display: flex; align-items: center; justify-content: center;
   }
-  html[data-theme="navy"] .doc-head {
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  .slide {
+    position: absolute; inset: 64px 16px calc(76px + env(safe-area-inset-bottom));
+    max-width: 1040px; margin: 0 auto;
+    overflow-y: auto; overflow-x: hidden;
+    display: flex; flex-direction: column; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transform: translateY(24px) scale(0.98);
+    transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    padding: 8px 4px;
+    scrollbar-width: thin;
   }
-  html[data-theme="minimal"] .doc-head {
-    border-bottom: 1px solid var(--line);
-    padding: 40px 24px 32px;
+  @media (max-height: 700px) {
+    .slide { justify-content: flex-start; padding-top: 16px; }
   }
-  html[data-theme="editorial"] .doc-head {
-    border-bottom: 1px solid var(--ink);
-    padding: 48px 24px 36px;
+  .slide.active {
+    opacity: 1; pointer-events: auto; transform: translateY(0) scale(1);
   }
 
-  .doc-kicker {
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--accent-2);
-    text-transform: uppercase;
-    margin: 0 0 8px;
+  .kicker {
+    display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+    font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--cyan); background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
   }
-  .doc-name-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
+  h1.hero-title {
+    margin: 0; font-size: clamp(30px, 6vw, 54px); font-weight: 900;
+    line-height: 1.15; letter-spacing: -0.03em;
   }
-  .doc-name-row h1 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 32px;
-    font-weight: 700;
+  .grad-text {
+    background: var(--grad); -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  h2.slide-title {
+    margin: 0 0 8px; font-size: clamp(22px, 4vw, 34px); font-weight: 800;
     letter-spacing: -0.02em;
-    color: var(--accent);
   }
-  html[data-theme="editorial"] .doc-name-row h1 { font-size: 38px; }
-  .doc-name-row .en {
-    font-family: 'Pretendard', sans-serif;
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--muted);
-    margin-left: 10px;
-  }
-  .doc-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .doc-links a {
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--accent);
-    border: 1px solid var(--line);
-    background: var(--sheet-bg);
-    padding: 5px 12px;
-    border-radius: var(--radius);
-  }
-  .doc-links a:hover {
-    border-color: var(--accent);
-    background: var(--tint);
-  }
-  .doc-summary {
-    margin: 16px 0 22px;
-    color: var(--ink-2);
-    font-size: 15.5px;
-    line-height: 1.72;
-    max-width: 680px;
+  .lead {
+    margin: 8px 0 0; font-size: clamp(14px, 2vw, 17px);
+    color: var(--ink-2); max-width: 680px; line-height: 1.65;
   }
 
-  .info-table {
-    width: 100%;
-    border-collapse: collapse;
-    border: 1px solid var(--line);
-    font-size: 13.5px;
-    background: var(--sheet-bg);
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+    margin-top: 22px;
   }
-  .info-table th, .info-table td {
-    border: 1px solid var(--line-soft);
-    padding: 9px 14px;
-    text-align: left;
+  @media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.25s, border-color 0.25s;
   }
-  .info-table th {
-    width: 105px;
-    background: var(--tint);
-    color: var(--accent);
-    font-weight: 600;
+  .kpi:hover { transform: translateY(-4px); border-color: rgba(56,189,248,0.45); }
+  .kpi-num {
+    font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 800;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .kpi-label { font-size: 12.5px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .btn-glow {
+    border: none; border-radius: 12px; padding: 12px 18px;
+    background: var(--grad); color: #060911;
+    font-weight: 800; font-size: 14px; cursor: pointer; font-family: inherit;
+    box-shadow: 0 6px 24px rgba(56, 189, 248, 0.3);
+    transition: transform 0.2s;
+  }
+  .btn-glow:active { transform: scale(0.97); }
+  .btn-ghost {
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px;
+    background: var(--surface); color: var(--ink);
+    font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none;
+    font-family: inherit;
   }
 
-  /* Body Sections */
-  .doc-body { padding: 8px 40px 40px; }
-  html[data-theme="minimal"] .doc-body,
-  html[data-theme="editorial"] .doc-body { padding: 8px 24px 48px; }
+  /* Interactive Timeline (Slide 2) */
+  .tl-wrap {
+    display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px;
+  }
+  @media (min-width: 760px) { .tl-wrap { grid-template-columns: 320px 1fr; } }
+  .tl-tabs { display: flex; flex-direction: column; gap: 8px; }
+  .tl-tab {
+    text-align: left; padding: 12px 14px; border-radius: 14px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+    cursor: pointer; font-family: inherit; transition: all 0.2s;
+  }
+  .tl-tab.active {
+    border-color: var(--cyan); background: rgba(56, 189, 248, 0.12); color: var(--ink);
+    transform: translateX(4px);
+  }
+  .tl-tab b { display: block; font-size: 14px; }
+  .tl-tab span { font-size: 12px; color: var(--muted); }
+  .tl-detail {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 20px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .tl-detail h3 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+  .tl-period { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--cyan); margin-bottom: 12px; }
+  .tl-detail ul { margin: 0; padding-left: 18px; color: var(--ink-2); line-height: 1.8; font-size: 14px; }
 
-  .sec { padding: 30px 0 8px; }
-  .sec-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    border-bottom: 1.5px solid var(--accent);
-    padding-bottom: 8px;
-    margin-bottom: 18px;
+  /* 3D Flip Cards (Slide 3) */
+  .flip-grid {
+    display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px;
   }
-  html[data-theme="minimal"] .sec-head { border-bottom: 1px solid var(--line); }
-  .sec-head h2 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 16.5px;
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: -0.01em;
+  @media (min-width: 680px) { .flip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .flip-card {
+    perspective: 1000px; height: 185px; cursor: pointer;
   }
-  html[data-theme="editorial"] .sec-head h2 { font-size: 19px; }
-  .sec-head span {
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--muted);
+  .flip-inner {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
-
-  /* Career */
-  .career-table {
-    width: 100%;
-    border-collapse: collapse;
-    border-top: 1px solid var(--line);
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
   }
-  .career-table tr { border-bottom: 1px solid var(--line-soft); }
-  .career-table td { padding: 16px 10px; vertical-align: top; }
-  .c-period {
-    width: 185px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent-2);
-    font-variant-numeric: tabular-nums;
+  .flip-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+    border-color: rgba(167, 139, 250, 0.5);
   }
-  .c-dur {
-    display: block;
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--muted);
-    margin-top: 3px;
-  }
-  .c-title {
-    font-size: 15.5px;
-    font-weight: 700;
-    color: var(--ink);
-    margin: 0 0 2px;
-  }
-  .c-role {
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--muted);
-    margin-left: 8px;
-  }
-  .c-list {
-    margin: 8px 0 0;
-    padding-left: 18px;
-    color: var(--ink-2);
-    font-size: 14px;
-  }
-  .c-list li + li { margin-top: 3px; }
-
-  /* Two-column tables */
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1.25fr 0.95fr;
-    gap: 24px;
-  }
-  .data-table {
-    width: 100%;
-    border-collapse: collapse;
-    border: 1px solid var(--line);
-    font-size: 13.5px;
-    background: var(--sheet-bg);
-  }
-  .data-table th {
-    background: var(--tint);
-    color: var(--accent);
-    font-weight: 600;
-    text-align: left;
-    padding: 9px 12px;
-    border-bottom: 1px solid var(--line);
-  }
-  .data-table td {
-    padding: 9px 12px;
-    border-top: 1px solid var(--line-soft);
-    vertical-align: middle;
-  }
-  .data-table td.r {
-    text-align: right;
-    color: var(--muted);
-    font-size: 12.5px;
-    white-space: nowrap;
+  .flip-top { display: flex; align-items: center; justify-content: space-between; }
+  .flip-icon { font-size: 26px; }
+  .flip-hint { font-size: 11px; color: var(--cyan); font-weight: 700; }
+  .flip-face h3 { margin: 6px 0 4px; font-size: 17px; font-weight: 800; }
+  .flip-face p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+  .flip-tag {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    color: var(--emerald); background: rgba(52, 211, 153, 0.12);
+    padding: 3px 9px; border-radius: 999px; width: fit-content;
   }
 
-  /* Portfolio / Apps */
-  .apps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+  /* Certs & Skills (Slide 4) */
+  .badge-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px;
   }
-  .app {
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--accent);
-    border-radius: var(--radius);
-    background: var(--tint);
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: border-color .15s, background .15s, transform .15s;
+  @media (min-width: 720px) { .badge-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .cert-pill {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px;
+    transition: border-color 0.2s, transform 0.2s;
   }
-  html[data-theme="minimal"] .app { border-top-width: 1px; background: #fff; }
-  html[data-theme="editorial"] .app { border-top-width: 2px; background: var(--sheet-bg); }
-  .app:hover {
-    background: var(--sheet-bg);
-    border-color: var(--accent);
-    transform: translateY(-2px);
+  .cert-pill:hover { border-color: var(--violet); transform: translateY(-2px); }
+  .cert-pill b { display: block; font-size: 13.5px; margin-bottom: 3px; }
+  .cert-pill span { font-size: 11.5px; color: var(--muted); }
+  .ai-bar {
+    margin-top: 14px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px 16px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
   }
-  .app h3 {
-    margin: 0 0 6px;
-    font-size: 14.5px;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  .app p {
-    margin: 0 0 12px;
-    font-size: 13px;
-    color: var(--ink-2);
-    line-height: 1.55;
-  }
-  .app span {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--accent-2);
+  .ai-chip {
+    font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+    background: rgba(167, 139, 250, 0.14); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.3);
   }
 
-  .doc-foot {
-    padding: 18px 40px;
-    background: var(--tint);
-    border-top: 1px solid var(--line-soft);
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--muted);
+  /* Media Showcase (Slide 5) */
+  .media-grid {
+    display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px;
   }
-  html[data-theme="minimal"] .doc-foot,
-  html[data-theme="editorial"] .doc-foot { padding: 18px 24px; background: transparent; }
+  @media (min-width: 740px) { .media-grid { grid-template-columns: 1fr 1fr; } }
+  .media-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 18px;
+  }
+  .media-box h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+  .lyric-scroll {
+    max-height: 170px; overflow-y: auto; font-size: 13px; color: var(--ink-2);
+    line-height: 1.7; background: rgba(0,0,0,0.28); padding: 12px; border-radius: 12px;
+    white-space: pre-line;
+  }
+  .video-stage {
+    position: relative; height: 170px; border-radius: 12px; overflow: hidden;
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    border: 1px dashed rgba(56, 189, 248, 0.4);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 14px;
+  }
+  .pulse-ring {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(56, 189, 248, 0.18); border: 1px solid var(--cyan);
+    display: grid; place-items: center; font-size: 18px; margin-bottom: 10px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(56,189,248,0.5); } 70% { box-shadow: 0 0 0 14px rgba(56,189,248,0); } 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0); } }
 
-  @media (max-width: 760px) {
-    .sheet { margin: 0; border-left: none; border-right: none; }
-    .doc-head, .doc-body, .doc-foot { padding-left: 18px; padding-right: 18px; }
-    .bar-inner { padding: 10px 16px; }
-    .bar-nav { display: none; }
-    .career-table td { display: block; padding: 10px 0; }
-    .c-period { width: auto; padding-bottom: 2px; }
-    .grid-2, .apps { grid-template-columns: 1fr; }
-    .info-table th { width: 84px; }
+  /* Contact (Slide 6) */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px;
   }
+  @media (min-width: 720px) { .contact-grid { grid-template-columns: 1.3fr 1fr; } }
+  .contact-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 20px;
+  }
+  .c-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .c-row:last-child { border-bottom: none; }
+  .c-row span { color: var(--muted); }
+  .c-row a { color: var(--cyan); text-decoration: none; font-weight: 700; }
 
-  @media print {
-    body { background: #fff !important; font-size: 12.5px; }
-    .bar, .doc-links { display: none !important; }
-    .sheet { margin: 0; border: none; box-shadow: none; max-width: none; background: #fff !important; }
-    .doc-head { padding: 16px 0 18px; }
-    .doc-body { padding: 0; }
-    .sec { padding: 18px 0 4px; break-inside: avoid; }
-    .doc-foot { padding: 14px 0 0; background: #fff; }
+  /* Bottom HUD */
+  .hud-bot {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(7, 9, 15, 0.8);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
   }
+  .nav-btn {
+    padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink); font-weight: 700; font-size: 13px;
+    cursor: pointer; font-family: inherit;
+  }
+  .nav-btn:disabled { opacity: 0.35; cursor: default; }
+  .dots { display: flex; gap: 7px; align-items: center; }
+  .dot {
+    width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0;
+    background: rgba(148, 163, 184, 0.35); cursor: pointer; transition: all 0.25s;
+  }
+  .dot.active { width: 22px; background: var(--cyan); }
 </style>
 </head>
 <body>
+<div class="bg-fx"><div class="bg-grid"></div></div>
 
-<header class="bar">
-  <div class="bar-inner">
-    <div class="bar-left">
-      <a class="bar-title" href="#top">노혜지 · 이력서</a>
-      <nav class="bar-nav" aria-label="바로가기">
-        <a href="#career">경력</a>
-        <a href="#certs">자격·학력</a>
-        <a href="#apps">포트폴리오</a>
-      </nav>
-    </div>
-    <div class="bar-right">
-      <div class="theme-sw" role="group" aria-label="디자인 테마 선택">
-        <button type="button" data-set-theme="navy" class="active">네이비 기업형</button>
-        <button type="button" data-set-theme="minimal">화이트 미니멀</button>
-        <button type="button" data-set-theme="editorial">모노톤 흑백</button>
-      </div>
-      <button class="bar-btn" type="button" onclick="window.print()">PDF 인쇄</button>
-    </div>
+<header class="hud-top">
+  <div class="brand"><span class="brand-dot"></span>NOH HYE-JI · DECK</div>
+  <div class="hud-right">
+    <button class="bgm-btn" id="bgmBtn" type="button">
+      <span class="eq"><span></span><span></span><span></span></span>
+      <span id="bgmLabel">BGM 켜기</span>
+    </button>
+    <span class="slide-num" id="slideNum">01 / 06</span>
   </div>
 </header>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
-<main class="sheet" id="top">
-  <div class="doc-head">
-    <p class="doc-kicker">Curriculum Vitae &amp; Portfolio</p>
-    <div class="doc-name-row">
-      <h1>노혜지 <span class="en">Noh Hyeji</span></h1>
-      <div class="doc-links">
-        <a href="mailto:znqm@naver.com">이메일</a>
-        <a href="https://blog.naver.com/znqm" target="_blank" rel="noopener">블로그</a>
-        <a href="https://www.instagram.com/hyeji.no" target="_blank" rel="noopener">인스타그램</a>
+<main class="deck" id="deck">
+  <!-- SLIDE 1: COVER -->
+  <section class="slide active" data-slide="0">
+    <span class="kicker">PORTFOLIO DECK · 2026</span>
+    <h1 class="hero-title">13년 실무 감각에<br><span class="grad-text">AI 기획·자동화</span>를 더하다</h1>
+    <p class="lead">
+      부산 기장읍 · 노혜지. 학원 원무행정과 호텔 프론트, 공공기관 행정·정산을 거쳐
+      지금은 AI로 직접 학습 웹앱과 실무 도구를 기획·구축하는 일잘러입니다.
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-num">13년+</div><div class="kpi-label">총 실무 경력 (2011~2026)</div></div>
+      <div class="kpi"><div class="kpi-num">4종+</div><div class="kpi-label">직접 기획·구축한 AI 웹앱</div></div>
+      <div class="kpi"><div class="kpi-num">8종</div><div class="kpi-label">실무·전산·운전 자격</div></div>
+      <div class="kpi"><div class="kpi-num">1종</div><div class="kpi-label">보통 면허 · 자차 운행</div></div>
+    </div>
+    <div class="cta-row">
+      <button class="btn-glow" id="startDeckBtn" type="button">발표 슬라이드 시작 →</button>
+      <button class="btn-ghost" id="toggleMusicCta" type="button">🎧 배경음악 켜고 보기</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: CAREER TIMELINE -->
+  <section class="slide" data-slide="1">
+    <span class="kicker">02 · CAREER TIMELINE</span>
+    <h2 class="slide-title">눌러서 보는 13년 실무 이력</h2>
+    <p class="lead">각 경력을 클릭하면 담당했던 핵심 업무가 바로 펼쳐집니다.</p>
+    <div class="tl-wrap">
+      <div class="tl-tabs" id="tlTabs">
+        <button class="tl-tab active" data-tl="0" type="button"><b>기장군선거관리위원회</b><span>2026.01 ~ 2026.08 · 8개월</span></button>
+        <button class="tl-tab" data-tl="1" type="button"><b>호텔오월로</b><span>2020.07 ~ 2026.01 · 5년 7개월</span></button>
+        <button class="tl-tab" data-tl="2" type="button"><b>부곡종로엠스쿨학원</b><span>2013.03 ~ 2020.06 · 7년 4개월</span></button>
+        <button class="tl-tab" data-tl="3" type="button"><b>21센츄리시티관리사무소</b><span>2011.03 ~ 2011.05 · 3개월</span></button>
+      </div>
+      <div class="tl-detail" id="tlDetail"></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: AI & WEB APPS (3D FLIP) -->
+  <section class="slide" data-slide="2">
+    <span class="kicker">03 · AI &amp; WEB APPS</span>
+    <h2 class="slide-title">직접 기획·제작한 AI &amp; 실무 앱</h2>
+    <p class="lead">카드를 <b>클릭(터치)</b>하면 뒷면으로 회전하며 제작 포인트가 나옵니다 ↻</p>
+    <div class="flip-grid">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <div class="flip-top"><span class="flip-icon">📊</span><span class="flip-hint">클릭해서 뒤집기 ↻</span></div>
+            <div><h3>전산회계 1급 실전 웹앱</h3><p>기출문제·결산·장부조회·모의고사 올인원 학습 앱</p></div>
+            <span class="flip-tag">AI 기획 · 실사용 배포</span>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="flip-top"><span class="flip-icon">✨</span><span class="flip-hint">앞면으로 ↺</span></div>
+            <div><h3>실제 기출 DB + 오답 암기송</h3><p>101~129회 기출 원문·그림 102장 반영, 3줄 분개 해설, 클라우드 자동 동기화까지 직접 설계했습니다.</p></div>
+            <span class="flip-tag">accounting-quiz</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <div class="flip-top"><span class="flip-icon">🧾</span><span class="flip-hint">클릭해서 뒤집기 ↻</span></div>
+            <div><h3>전산세무 2급 학습 웹앱</h3><p>부가세·원가·연말정산 실무 대비용 웹앱</p></div>
+            <span class="flip-tag">113~128회 완벽 정리</span>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="flip-top"><span class="flip-icon">✨</span><span class="flip-hint">앞면으로 ↺</span></div>
+            <div><h3>558문항 + 그림 206장 구축</h3><p>이론·실무 화면을 모바일에서도 바로 풀 수 있게 UX를 직접 다듬어 배포했습니다.</p></div>
+            <span class="flip-tag">tax2-quiz</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <div class="flip-top"><span class="flip-icon">✂️</span><span class="flip-hint">클릭해서 뒤집기 ↻</span></div>
+            <div><h3>애견미용사 필기 학습앱</h3><p>KAPP 교재 원문·사진 기반 단원별 모의고사</p></div>
+            <span class="flip-tag">교재 46장 디지털화</span>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="flip-top"><span class="flip-icon">✨</span><span class="flip-hint">앞면으로 ↺</span></div>
+            <div><h3>원본 도감 + OX 퀴즈</h3><p>종이 교재 사진을 그대로 구조화해 틈틈이 풀 수 있는 나만의 시험 대비 앱으로 만들었습니다.</p></div>
+            <span class="flip-tag">kapp-pet-quiz</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <div class="flip-top"><span class="flip-icon">💼</span><span class="flip-hint">클릭해서 뒤집기 ↻</span></div>
+            <div><h3>찐 이력서·서류함 &amp; 자동화</h3><p>맞춤형 이력서 3종 + 증빙 A4 일괄 인쇄 앱</p></div>
+            <span class="flip-tag">실무 생산성 도구</span>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="flip-top"><span class="flip-icon">✨</span><span class="flip-hint">앞면으로 ↺</span></div>
+            <div><h3>지원처별 ON/OFF + 원클릭 인쇄</h3><p>경력·자격·자기소개 버전을 켜고 끄면 A4 이력서와 공식 PDF 증빙이 한 번에 묶여 나옵니다.</p></div>
+            <span class="flip-tag">AI 업무 자동화</span>
+          </div>
+        </div>
       </div>
     </div>
-    <p class="doc-summary">
-      학원 원무행정, 호텔 프론트 운영, 공공기관 행정·정산까지 13년 이상 현장을 책임져 왔습니다.
-      맡은 업무는 기한 내 정확하게 마무리하며, 디지털 도구 활용과 실무 대응력을 갖추고 있습니다.
-    </p>
+  </section>
 
-    <table class="info-table" aria-label="기본 인적사항">
-      <tbody>
-        <tr>
-          <th>생년월일</th><td>1987년 7월 3일</td>
-          <th>연락처</th><td>010-2445-****</td>
-        </tr>
-        <tr>
-          <th>거주지</th><td>부산광역시 기장군 기장읍 한신아파트</td>
-          <th>이메일</th><td>znqm@naver.com</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  <!-- SLIDE 4: QUALIFICATIONS -->
+  <section class="slide" data-slide="3">
+    <span class="kicker">04 · QUALIFICATIONS &amp; AI SKILLS</span>
+    <h2 class="slide-title">보유 자격 &amp; 디지털·AI 역량</h2>
+    <p class="lead">전산·회계·행정·현장 기동력까지 실무에 바로 투입할 수 있습니다.</p>
+    <div class="badge-grid">
+      <div class="cert-pill"><b>🚗 운전면허 1종 보통</b><span>2009 취득 · 자차 보유</span></div>
+      <div class="cert-pill"><b>📊 컴퓨터활용능력 2급</b><span>2026.10 · 대한상공회의소</span></div>
+      <div class="cert-pill"><b>💻 ITQ OA 마스터</b><span>2026.11 · 한국생산성본부</span></div>
+      <div class="cert-pill"><b>🧾 전산회계 2급</b><span>2026.12.24 발표 예정</span></div>
+      <div class="cert-pill"><b>🧸 보육교사 2급</b><span>2017.02 · 한국보육진흥원</span></div>
+      <div class="cert-pill"><b>🔧 PC정비사 2급</b><span>2015.09 · ICQA</span></div>
+      <div class="cert-pill"><b>📷 사진기능사</b><span>2015.06 · 산업인력공단</span></div>
+      <div class="cert-pill"><b>⌨️ 워드프로세서 3급</b><span>1999.11 · 대한상공회의소</span></div>
+    </div>
+    <div class="ai-bar">
+      <span style="font-size:12.5px;font-weight:800;color:var(--cyan);margin-right:4px">AI 활용 스택</span>
+      <span class="ai-chip">생성형 AI 프롬프트 설계</span>
+      <span class="ai-chip">PPT·문서 구조화</span>
+      <span class="ai-chip">AI 웹앱·도구 기획</span>
+      <span class="ai-chip">Suno AI 사운드 제작</span>
+      <span class="ai-chip">엑셀 정산·서류 자동화</span>
+    </div>
+  </section>
 
-  <div class="doc-body">
-    <section class="sec" id="career" aria-labelledby="career-h">
-      <div class="sec-head">
-        <h2 id="career-h">경력사항</h2>
-        <span>총 경력 13년+</span>
+  <!-- SLIDE 5: AI MEDIA & SOUND -->
+  <section class="slide" data-slide="4">
+    <span class="kicker">05 · AI SOUND &amp; MOTION</span>
+    <h2 class="slide-title">AI 사운드 &amp; 모션 쇼케이스</h2>
+    <p class="lead">직접 작사·기획한 자기소개 랩 가사와 멀티미디어 확장 슬롯입니다.</p>
+    <div class="media-grid">
+      <div class="media-box">
+        <h3>🎵 에픽하이 스타일 자기소개송 (Suno AI)</h3>
+        <div class="lyric-scroll">[Verse 1]
+부산 기장 바닥에서 13년을 굴렀지
+종로엠스쿨 데스크부터 호텔 프론트까지
+체크인, 수납, 정산, 민원 응대까지
+내 손 거치면 숫자가 딱딱 맞아떨어지지
+
+[Hook]
+말만 앞세우는 애들하곤 결이 달라
+오늘 맡긴 일은 오늘 밤엔 끝이 나
+문서, 엑셀, AI까지 내 무기니까
+믿고 맡겨 봐, 노혜지가 답이니까</div>
       </div>
-      <table class="career-table">
-        <tbody>
-          <tr>
-            <td class="c-period">2026.01 ~ 2026.08<span class="c-dur">8개월 · 계약만료</span></td>
-            <td>
-              <div class="c-title">기장군선거관리위원회 <span class="c-role">사무보조 (계약직)</span></div>
-              <ul class="c-list">
-                <li>전화 응대 및 민원 접수</li>
-                <li>급여·수당 엑셀 정산 및 지원단 행정 보조</li>
-                <li>선거법 위반 제보 취합 및 SNS 단속 지원</li>
-              </ul>
-            </td>
-          </tr>
-          <tr>
-            <td class="c-period">2020.07 ~ 2026.01<span class="c-dur">5년 7개월</span></td>
-            <td>
-              <div class="c-title">호텔오월로 <span class="c-role">프론트 · 고객응대</span></div>
-              <ul class="c-list">
-                <li>예약사이트 관리·체크인/아웃·결제 및 고객 응대</li>
-                <li>무인시스템·객실 PC·시설 및 주차·차량 관리</li>
-                <li>청소인력 관리, 객실 점검 및 야간 홀·비품 관리</li>
-              </ul>
-            </td>
-          </tr>
-          <tr>
-            <td class="c-period">2013.03 ~ 2020.06<span class="c-dur">7년 4개월</span></td>
-            <td>
-              <div class="c-title">부곡종로엠스쿨학원 <span class="c-role">학원 데스크 · 원무행정</span></div>
-              <ul class="c-list">
-                <li>전화·학부모·학생 상담 응대 및 수강료 수납·출결 관리</li>
-                <li>교재·비품 관리 및 학원 행사·SNS 홍보 등 원무행정 전반</li>
-                <li>초등 저학년·중등 암기과목 지도 및 고등 자습 감독</li>
-              </ul>
-            </td>
-          </tr>
-          <tr>
-            <td class="c-period">2011.03 ~ 2011.05<span class="c-dur">3개월</span></td>
-            <td>
-              <div class="c-title">21센츄리시티관리사무소 <span class="c-role">사원 · 안내데스크</span></div>
-              <ul class="c-list">
-                <li>관리비 부과·고지서 발행·배부 및 전출자 중간정산</li>
-                <li>내용증명 배부 등 단지 행정·전산 업무</li>
-                <li>방문·전화 민원 응대</li>
-              </ul>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="sec" id="certs" aria-labelledby="certs-h">
-      <div class="sec-head">
-        <h2 id="certs-h">자격면허 및 학력사항</h2>
-        <span>실무 활용 순</span>
+      <div class="media-box">
+        <h3>🎬 AI 모션 &amp; 숏폼 영상 쇼케이스</h3>
+        <div class="video-stage">
+          <div class="pulse-ring">▶</div>
+          <b style="font-size:14px">AI 영상 · 모션 클립 연동 슬롯</b>
+          <span style="font-size:12px;color:var(--muted);margin-top:5px">MP4 · Suno 오디오 파일 추가 시 이 화면에서 바로 재생됩니다</span>
+        </div>
       </div>
-      <div class="grid-2">
-        <table class="data-table" aria-label="보유 자격 및 면허">
-          <thead>
-            <tr><th>자격·면허명</th><th style="text-align:right">취득 · 발행기관</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>운전면허 1종 보통 (자차 보유)</strong></td><td class="r">2009 · 도로교통공단</td></tr>
-            <tr><td><strong>컴퓨터활용능력 2급</strong></td><td class="r">2026.10 · 대한상공회의소</td></tr>
-            <tr><td><strong>ITQ OA 마스터</strong></td><td class="r">2026.11 · 한국생산성본부</td></tr>
-            <tr><td>전산회계 2급</td><td class="r">2026.12.24 발표 예정 · 한국세무사회</td></tr>
-            <tr><td>보육교사 2급</td><td class="r">2017.03 · 여성가족부</td></tr>
-            <tr><td>PC정비사 2급</td><td class="r">2015.09 · 한국정보통신자격협회</td></tr>
-            <tr><td>사진기능사</td><td class="r">2015.06 · 한국산업인력공단</td></tr>
-            <tr><td>워드프로세서 3급</td><td class="r">1999.11 · 대한상공회의소</td></tr>
-          </tbody>
-        </table>
+    </div>
+  </section>
 
-        <table class="data-table" aria-label="학력 및 교육 이수">
-          <thead>
-            <tr><th>학력 · 교육</th><th style="text-align:right">기간 · 비고</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>동아대학교</strong><br><span style="color:var(--muted);font-size:12.5px">국어국문학과 · 4년제 졸업</span></td>
-              <td class="r">2009.02 ~ 2013.02<br>부산</td>
-            </tr>
-            <tr>
-              <td><strong>전산회계 1급 · FAT 1급 실무</strong><br><span style="color:var(--muted);font-size:12.5px">국민내일배움카드 직무교육</span></td>
-              <td class="r">2026.12<br>수료</td>
-            </tr>
-          </tbody>
-        </table>
+  <!-- SLIDE 6: CONTACT -->
+  <section class="slide" data-slide="5">
+    <span class="kicker">06 · CONTACT</span>
+    <h2 class="slide-title">오래 믿고 맡길 사람을 찾고 계신가요?</h2>
+    <p class="lead">9시~6시 안정적인 자리에서, 꼼꼼한 실무와 빠른 AI 활용력으로 보탬이 되겠습니다.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="c-row"><span>이름</span><b>노혜지 (1987년생)</b></div>
+        <div class="c-row"><span>거주지</span><b>부산광역시 기장군 기장읍 한신아파트</b></div>
+        <div class="c-row"><span>연락처</span><b>010-2445-****</b></div>
+        <div class="c-row"><span>이메일</span><a href="mailto:znqm@naver.com">znqm@naver.com</a></div>
+        <div class="c-row"><span>블로그</span><a href="https://blog.naver.com/znqm" target="_blank" rel="noopener">blog.naver.com/znqm</a></div>
+        <div class="c-row"><span>인스타그램</span><b>@hyeji.no</b></div>
       </div>
-    </section>
-
-    <section class="sec" id="apps" aria-labelledby="apps-h">
-      <div class="sec-head">
-        <h2 id="apps-h">디지털 실무 · 직접 제작한 학습 웹앱</h2>
-        <span>AI 활용 제작</span>
+      <div class="contact-card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+        <div style="font-size:34px;margin-bottom:8px">🚀</div>
+        <b style="font-size:16px;margin-bottom:6px">인터랙티브 웹 덱 완주!</b>
+        <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">처음부터 다시 보시거나<br>아래 버튼으로 바로 이동할 수 있어요.</p>
+        <button class="btn-glow" id="restartBtn" type="button">↺ 1번 슬라이드로</button>
       </div>
-      <div class="apps">
-        <a class="app" href="https://hyeji800-rgb.github.io/accounting-quiz/" target="_blank" rel="noopener">
-          <div>
-            <h3>전산회계 1급 학습 웹앱</h3>
-            <p>기출 문제, 분개·결산 해설, 오답노트를 한 화면에 정리해 반복 학습하는 웹앱입니다.</p>
-          </div>
-          <span>바로가기 →</span>
-        </a>
-        <a class="app" href="https://hyeji800-rgb.github.io/tax2-quiz/" target="_blank" rel="noopener">
-          <div>
-            <h3>전산세무 2급 학습 웹앱</h3>
-            <p>이론·실무 기출문제와 그림 자료를 모아 시험 대비용으로 만든 학습 웹앱입니다.</p>
-          </div>
-          <span>바로가기 →</span>
-        </a>
-        <a class="app" href="https://hyeji800-rgb.github.io/kapp-pet-quiz/" target="_blank" rel="noopener">
-          <div>
-            <h3>KAPP 애견미용사 학습 웹앱</h3>
-            <p>교재 원문과 예상 문제를 정리해 필기 시험을 준비하려고 만든 학습 웹앱입니다.</p>
-          </div>
-          <span>바로가기 →</span>
-        </a>
-      </div>
-    </section>
-  </div>
-
-  <footer class="doc-foot">
-    <span>노혜지 이력서 · 경력기술서</span>
-    <span>2026.12 기준</span>
-  </footer>
+    </div>
+  </section>
 </main>
 
+<footer class="hud-bot">
+  <button class="nav-btn" id="prevBtn" type="button">← 이전</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="nextBtn" type="button">다음 →</button>
+</footer>
+
 <script>
-(function(){
-  var root = document.documentElement;
-  var btns = document.querySelectorAll('[data-set-theme]');
-  function apply(t){
-    if (['navy','minimal','editorial'].indexOf(t) < 0) t = 'navy';
-    root.setAttribute('data-theme', t);
-    btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-set-theme') === t); });
-    try { localStorage.setItem('pf_theme', t); } catch(e){}
+const SLIDES = Array.from(document.querySelectorAll('.slide'));
+let current = 0;
+
+// Timeline data
+const TL_DATA = [
+  {
+    title: '기장군선거관리위원회 · 사무보조 (계약직)',
+    period: '2026.01 ~ 2026.08 · 8개월 (계약만료)',
+    items: [
+      '전화 응대 및 선거 관련 민원 접수 처리',
+      '급여·수당 엑셀 정산 및 지원단 행정 보조',
+      '선거법 위반 제보 취합 및 SNS 단속 지원'
+    ]
+  },
+  {
+    title: '호텔오월로 · 프론트 및 고객응대',
+    period: '2020.07 ~ 2026.01 · 5년 7개월',
+    items: [
+      '예약사이트 관리·체크인/아웃·결제 및 고객 응대',
+      '무인시스템·객실 PC·시설 및 주차·차량 관리',
+      '청소인력 관리, 객실 점검 및 야간 홀·비품 관리'
+    ]
+  },
+  {
+    title: '부곡종로엠스쿨학원 · 학원 데스크 · 원무행정',
+    period: '2013.03 ~ 2020.06 · 7년 4개월',
+    items: [
+      '전화·학부모·학생 상담 응대 및 수강료 수납·출결 관리',
+      '교재·비품 관리 및 학원 행사·SNS 홍보 등 원무행정 전반',
+      '초등 저학년·중등 암기과목 지도 및 고등 자습 감독'
+    ]
+  },
+  {
+    title: '21센츄리시티관리사무소 · 사원 · 안내데스크',
+    period: '2011.03 ~ 2011.05 · 3개월',
+    items: [
+      '관리비 부과·고지서 발행·배부 및 전출자 중간정산',
+      '내용증명 배부 등 단지 행정·전산 업무',
+      '방문·전화 민원 응대'
+    ]
   }
-  var q = new URLSearchParams(location.search).get('theme');
-  var saved = null;
-  try { saved = localStorage.getItem('pf_theme'); } catch(e){}
-  apply(q || saved || 'navy');
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){ apply(b.getAttribute('data-set-theme')); });
+];
+
+function renderTimeline(idx) {
+  const d = TL_DATA[idx];
+  const box = document.getElementById('tlDetail');
+  box.innerHTML =
+    '<h3>' + d.title + '</h3>' +
+    '<div class="tl-period">' + d.period + '</div>' +
+    '<ul>' + d.items.map(i => '<li>' + i + '</li>').join('') + '</ul>';
+  document.querySelectorAll('.tl-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+}
+document.getElementById('tlTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tl-tab');
+  if (btn) renderTimeline(Number(btn.dataset.tl));
+});
+renderTimeline(0);
+
+// 3D Flip Cards
+document.querySelectorAll('.flip-card').forEach(card => {
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+});
+
+// Dots & Slide navigation
+const dotsWrap = document.getElementById('dots');
+SLIDES.forEach((_, i) => {
+  const b = document.createElement('button');
+  b.className = 'dot' + (i === 0 ? ' active' : '');
+  b.type = 'button';
+  b.setAttribute('aria-label', (i + 1) + '번 슬라이드');
+  b.onclick = () => goSlide(i);
+  dotsWrap.appendChild(b);
+});
+
+function goSlide(idx) {
+  current = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  SLIDES.forEach((s, i) => s.classList.toggle('active', i === current));
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  document.getElementById('slideNum').textContent = String(current + 1).padStart(2, '0') + ' / 0' + SLIDES.length;
+  document.getElementById('progressFill').style.width = (((current + 1) / SLIDES.length) * 100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === SLIDES.length - 1;
+}
+
+document.getElementById('prevBtn').onclick = () => goSlide(current - 1);
+document.getElementById('nextBtn').onclick = () => goSlide(current + 1);
+document.getElementById('startDeckBtn').onclick = () => goSlide(1);
+document.getElementById('restartBtn').onclick = () => goSlide(0);
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') goSlide(current + 1);
+  if (e.key === 'ArrowLeft') goSlide(current - 1);
+});
+
+let touchX = 0;
+document.getElementById('deck').addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+document.getElementById('deck').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 55) goSlide(dx < 0 ? current + 1 : current - 1);
+}, { passive: true });
+
+// Ambient Lo-fi Synth BGM (Web Audio API, no external file needed; ready to swap with Suno MP3)
+let audioCtx = null, bgmTimer = null, isPlaying = false;
+const CHORDS = [
+  [261.63, 329.63, 392.00, 493.88],
+  [220.00, 261.63, 329.63, 392.00],
+  [174.61, 220.00, 261.63, 349.23],
+  [196.00, 246.94, 293.66, 392.00]
+];
+let step = 0;
+function playChord() {
+  if (!audioCtx || !isPlaying) return;
+  const now = audioCtx.currentTime;
+  const chord = CHORDS[step % CHORDS.length];
+  step++;
+  chord.forEach(freq => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.035, now + 0.35);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(now); osc.stop(now + 2.4);
   });
-})();
+}
+function toggleBgm() {
+  const btn = document.getElementById('bgmBtn');
+  const label = document.getElementById('bgmLabel');
+  if (!isPlaying) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    isPlaying = true;
+    playChord();
+    bgmTimer = setInterval(playChord, 2400);
+    btn.classList.add('playing');
+    label.textContent = 'BGM 재생중';
+  } else {
+    isPlaying = false;
+    clearInterval(bgmTimer);
+    btn.classList.remove('playing');
+    label.textContent = 'BGM 켜기';
+  }
+}
+document.getElementById('bgmBtn').onclick = toggleBgm;
+document.getElementById('toggleMusicCta').onclick = () => { if (!isPlaying) toggleBgm(); goSlide(1); };
+
+goSlide(0);
 </script>
 </body>
 </html>
